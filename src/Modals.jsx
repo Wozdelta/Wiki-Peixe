@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
     extractFishPalette,
     FishCanvas,
@@ -117,7 +118,7 @@ export function PhotoModal({
         });
     };
 
-    return (
+    return createPortal(
         <div
             className="fixed inset-0 z-50 flex items-center justify-center liquid-backdrop-in p-4 overflow-y-auto"
             onClick={onClose}
@@ -393,7 +394,7 @@ export function PhotoModal({
                 </div>
             </div>
         </div>
-    );
+    , document.body);
 }
 
 export function AddFishModal({ area, nextSlot, onClose, onCreateFish }) {
@@ -475,7 +476,7 @@ export function AddFishModal({ area, nextSlot, onClose, onCreateFish }) {
         }
     };
 
-    return (
+    return createPortal(
         <div
             className="fixed inset-0 z-50 flex items-center justify-center liquid-backdrop-in p-4 overflow-y-auto"
             onClick={onClose}
@@ -621,7 +622,7 @@ export function AddFishModal({ area, nextSlot, onClose, onCreateFish }) {
                 </div>
             </form>
         </div>
-    );
+    , document.body);
 }
 
 export function SqlModal({ isOpen, onClose, onCopyToast }) {
@@ -636,7 +637,7 @@ export function SqlModal({ isOpen, onClose, onCopyToast }) {
         }
     };
 
-    return (
+    return createPortal(
         <div
             className="fixed inset-0 z-50 flex items-center justify-center liquid-backdrop-in p-4 overflow-y-auto"
             onClick={onClose}
@@ -691,14 +692,14 @@ export function SqlModal({ isOpen, onClose, onCopyToast }) {
                 </div>
             </div>
         </div>
-    );
+    , document.body);
 }
 
 export function BucketSyncModal({ isOpen, onClose, running, progress, onSyncCustom, onSyncAll176 }) {
     if (!isOpen) return null;
     const pct = progress.total > 0 ? Math.round((progress.done / progress.total) * 100) : 0;
 
-    return (
+    return createPortal(
         <div
             className="fixed inset-0 z-50 flex items-center justify-center liquid-backdrop-in p-4 overflow-y-auto"
             onClick={() => !running && onClose()}
@@ -760,12 +761,12 @@ export function BucketSyncModal({ isOpen, onClose, running, progress, onSyncCust
                 </div>
             </div>
         </div>
-    );
+    , document.body);
 }
 
 export function ConfirmResetModal({ isOpen, onCancel, onConfirm }) {
     if (!isOpen) return null;
-    return (
+    return createPortal(
         <div
             className="fixed inset-0 z-50 flex items-center justify-center liquid-backdrop-in p-4"
             onClick={onCancel}
@@ -799,7 +800,7 @@ export function ConfirmResetModal({ isOpen, onCancel, onConfirm }) {
                 </div>
             </div>
         </div>
-    );
+    , document.body);
 }
 
 export function ToastContainer({ toasts }) {
@@ -813,7 +814,7 @@ export function ToastContainer({ toasts }) {
         warning: 'bg-amber-400',
         info: 'bg-sky-400',
     };
-    return (
+    return createPortal(
         <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none">
             {toasts.map(t => (
                 <div
@@ -827,5 +828,5 @@ export function ToastContainer({ toasts }) {
                 </div>
             ))}
         </div>
-    );
+    , document.body);
 }

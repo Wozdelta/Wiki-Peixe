@@ -97,6 +97,11 @@ export default function App() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }, []);
 
+    const closeFishSlug = useCallback(() => {
+        window.history.replaceState({}, '', '/wiki/fish');
+        setRoute('/wiki/fish');
+    }, []);
+
     useEffect(() => {
         const onPop = () => setRoute(window.location.pathname || '/');
         window.addEventListener('popstate', onPop);
@@ -177,7 +182,7 @@ export default function App() {
 
         // Rota padrão '/' e '/wiki/fish' / '/wiki/fish/:slug' -> Página de Peixes!
         const fishSlug = route.startsWith('/wiki/fish/') ? route.replace('/wiki/fish/', '') : null;
-        return <FishWikiPage initialFishSlug={fishSlug} />;
+        return <FishWikiPage initialFishSlug={fishSlug} onFishSlugClosed={closeFishSlug} />;
     };
 
     const isFishActive = route === '/' || route.startsWith('/wiki/fish');
@@ -204,7 +209,7 @@ export default function App() {
                         className="flex items-center gap-2.5 text-left cursor-pointer group shrink-0"
                     >
                         <img
-                            src="/favicon.svg"
+                            src="/icon-192.png"
                             alt="Pesca RNG"
                             className="w-9 h-9 drop-shadow-[0_6px_14px_rgba(22,139,255,0.55)] group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-300"
                         />

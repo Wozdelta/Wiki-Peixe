@@ -290,7 +290,7 @@ function TablePreviewBox({
     );
 }
 
-export function FishWikiPage({ initialFishSlug }) {
+export function FishWikiPage({ initialFishSlug, onFishSlugClosed }) {
     const [catalogData, setCatalogData] = useState(loadInitialLocalCatalog);
     const [search, setSearch] = useState('');
     const [areaFilter, setAreaFilter] = useState('all');
@@ -318,8 +318,14 @@ export function FishWikiPage({ initialFishSlug }) {
     const [bucketProgress, setBucketProgress] = useState({ visible: false, label: '', done: 0, total: 0 });
     const [toasts, setToasts] = useState([]);
 
+    // Abre o peixe vindo da URL só uma vez por slug (antes reabria a cada atualização do catálogo)
+    const handledSlugRef = useRef(null);
     useEffect(() => {
-        if (!initialFishSlug) return;
+        if (!initialFishSlug) {
+            handledSlugRef.current = null;
+            return;
+        }
+        if (handledSlugRef.current === initialFishSlug) return;
         const targetSlug = initialFishSlug.toLowerCase();
         for (const area of catalogData) {
             for (const f of area.fish) {
@@ -327,11 +333,19 @@ export function FishWikiPage({ initialFishSlug }) {
                 if (slug === targetSlug) {
                     setSelectedTarget({ areaId: String(area.id), slot: f.slot });
                     setModalTarget({ areaId: String(area.id), slot: f.slot });
+                    handledSlugRef.current = initialFishSlug;
                     return;
                 }
             }
         }
     }, [initialFishSlug, catalogData]);
+
+    // Ao fechar a janela do peixe aberto pela URL, volta a URL para /wiki/fish
+    useEffect(() => {
+        if (!modalTarget && initialFishSlug && handledSlugRef.current === initialFishSlug) {
+            onFishSlugClosed?.();
+        }
+    }, [modalTarget, initialFishSlug, onFishSlugClosed]);
 
     const showToast = useCallback((message, type = 'info') => {
         const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
