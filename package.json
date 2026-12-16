@@ -1,0 +1,26 @@
+{
+  "name": "catalogo-peixes-roblox",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Catálogo Roblox Studio (22 Áreas & 176 Criaturas) com Node + React Vite + Supabase",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "node api/index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "lucide-react": "^1.93.0",
+    "mermaid": "^12.4.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "recharts": "^3.11.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@vitejs/plugin-react": "^4.4.0",
+    "tailwindcss": "^4.1.0",
+    "vite": "^6.2.0"
+  }
+}

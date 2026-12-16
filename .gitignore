@@ -1,0 +1,48 @@
+# Dependências
+node_modules/
+
+# Build
+dist/
+dist-ssr/
+*.local
+
+# Variáveis de ambiente / segredos
+.env
+.env.*
+!.env.example
+
+# Vercel
+.vercel/
+
+# Banco local (SQLite)
+peixes.db
+peixes.db-wal
+peixes.db-shm
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Cache / ferramentas
+.vite/
+.cache/
+.eslintcache
+coverage/
+__pycache__/
+*.pyc
+
+# Editor / sistema
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+
+GAME_DOCUMENTATION.md
+GameDocumentation_PescaRNG.zip
+supabase_schema.sql

@@ -1,0 +1,34 @@
+# Segredos (configure as variáveis no painel da Vercel)
+.env
+.env.*
+
+# Gerados localmente (a Vercel instala e builda sozinha)
+node_modules/
+dist/
+.vercel/
+.vite/
+.cache/
+coverage/
+
+# Banco local (SQLite)
+peixes.db
+peixes.db-wal
+peixes.db-shm
+
+# Arquivos que não vão para o deploy
+GameDocumentation_PescaRNG.zip
+*.zip
+*.log
+__pycache__/
+*.pyc
+
+# Editor / sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+supabase_schema.sql
+
+# IMPORTANTE: não ignore supabase_schema.sql nem GAME_DOCUMENTATION.md:
+# o front importa os dois com ?raw no build.

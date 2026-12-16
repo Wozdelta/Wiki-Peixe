@@ -1,0 +1,1779 @@
+[
+  {
+    "id": 1,
+    "namePT": "Águas Rasas",
+    "nameEN": "Shallow Waters",
+    "subtitle": "7 Comuns + 1 Incomum • Modelos Iniciais de Recife (Curral Slots 01–08)",
+    "fish": [
+      {
+        "slot": "01",
+        "namePT": "Sardinha",
+        "nameEN": "Sardine",
+        "rarity": "Comum",
+        "theme": "Real",
+        "blueprint": "sardine",
+        "desc": "Corpo fino e alongado em blocos cinza-prateado (#9BB4C9 / #C7D8E6) com studs no topo, lábios salientes azul-gelo, faixa lateral ciano (#67D4E8) com 4 pixels azul-escuro acima, barbatana dorsal, nadadeira lateral com studs, cauda bifurcada em V e olho quadrado.",
+        "customImg": "image_generation_content/6092359466277900748"
+      },
+      {
+        "slot": "02",
+        "namePT": "Peixe-Palhaço",
+        "nameEN": "Clownfish",
+        "rarity": "Comum",
+        "theme": "Real",
+        "blueprint": "clownfish",
+        "desc": "Corpo gordinho laranja vibrante (#F26419) com studs plásticos, três faixas verticais brancas contornadas de marrom-escuro (#2B1D16), lábios laranja, barbatanas dorsal, peitoral e caudal com borda escura e olho quadrado.",
+        "customImg": "image_generation_content/11404604321283433354"
+      },
+      {
+        "slot": "03",
+        "namePT": "Cirurgião-Patela",
+        "nameEN": "Blue Tang",
+        "rarity": "Comum",
+        "theme": "Real",
+        "blueprint": "bluetang",
+        "desc": "Corpo oval alto azul-royal intenso (#1D63DC) coberto de studs, marcação lateral preta em degraus (#1B2028), cauda em V e barbatana peitoral amarelo-neon (#F5E027) com borda preta e olho quadrado.",
+        "customImg": "image_generation_content/11168330999368485114"
+      },
+      {
+        "slot": "04",
+        "namePT": "Baiacu",
+        "nameEN": "Pufferfish",
+        "rarity": "Comum",
+        "theme": "Real",
+        "blueprint": "pufferfish",
+        "desc": "Cubo gordinho chanfrado com studs, topo amarelo-creme (#EAD174) e barriga branco-gelo (#F4F1E6), espinhos piramidais nas faces, boca quadrada saliente, nadadeiras laterais amarelas e dois olhos quadrados.",
+        "customImg": "image_generation_content/678850350510022604"
+      },
+      {
+        "slot": "05",
+        "namePT": "Peixe-Leão",
+        "nameEN": "Lionfish",
+        "rarity": "Comum",
+        "theme": "Real",
+        "blueprint": "lionfish",
+        "desc": "Corpo arredondado com listras verticais alternadas em vermelho-rubi (#C93026) e branco-creme (#F5EFE6), espinhos radiais pontiagudos vermelhos e brancos em leque nas barbatanas e olho quadrado.",
+        "customImg": "image_generation_content/6971978352301626957"
+      },
+      {
+        "slot": "06",
+        "namePT": "Peixe-Gelatina",
+        "nameEN": "Jelly-Cube Fish",
+        "rarity": "Comum",
+        "theme": "Inventado",
+        "blueprint": "jellycube",
+        "translucent": true,
+        "desc": "Cubo translúcido verde-limão (#9CE052) com studs no topo, núcleo interno verde-escuro e bolhas flutuantes, sorriso recortado em voxel, nadadeiras menta translúcidas e dois olhos quadrados.",
+        "customImg": "image_generation_content/16121897939939002339"
+      },
+      {
+        "slot": "07",
+        "namePT": "Trilobita-Bebê",
+        "nameEN": "Baby Trilobite",
+        "rarity": "Comum",
+        "theme": "Pré-histórico",
+        "blueprint": "trilobite",
+        "desc": "Artrópode fóssil largo em placas segmentadas alternando bege-areia (#D8B98A) e marrom-caramelo (#B88754) com studs, escudo frontal com duas antenas, olhos quadrados nos cantos, 6 pares de perninhas e cauda em leque.",
+        "customImg": "image_generation_content/1990442813957296285"
+      },
+      {
+        "slot": "08",
+        "namePT": "Mini-Hipocampo",
+        "nameEN": "Mini Hippocampus",
+        "rarity": "Incomum",
+        "theme": "Mitologia",
+        "blueprint": "seahorse_a1",
+        "desc": "Cavalo-marinho vertical em S azul-turquesa (#24B8DC) com textura de studs, cabeça equina em blocos, focinho tubular longo, crina branca escalonada (#F7FAFC), nadadeiras translúcidas e cauda enrolada.",
+        "customImg": "image_generation_content/14557414668898938177"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "namePT": "Costa Litorânea",
+    "nameEN": "Coastal Shore",
+    "subtitle": "5 Comuns + 3 Incomuns • Fauna de Praia e Costão",
+    "fish": [
+      {
+        "slot": "01",
+        "namePT": "Peixe-Concha",
+        "nameEN": "Shellfin",
+        "rarity": "Comum",
+        "theme": "Inventado",
+        "desc": "Peixinho rosa-pastel em blocos com duas conchas brancas estriadas protegendo o dorso, studs visíveis e olhos quadrados.",
+        "customImg": ""
+      },
+      {
+        "slot": "02",
+        "namePT": "Caranguejo-Fóssil",
+        "nameEN": "Fossil Crab",
+        "rarity": "Comum",
+        "theme": "Pré-histórico",
+        "desc": "Carapaça larga cor de areia e pedra antiga com studs no topo, duas garras quadradas frontais e patas articuladas.",
+        "customImg": ""
+      },
+      {
+        "slot": "03",
+        "namePT": "Peixe-Moeda",
+        "nameEN": "Coinfish",
+        "rarity": "Comum",
+        "theme": "Inventado",
+        "desc": "Disco fino dourado metálico com relevo de estrela em studs no centro, nadadeiras curtas e olhos quadrados.",
+        "customImg": ""
+      },
+      {
+        "slot": "04",
+        "namePT": "Notossauro-Jovem",
+        "nameEN": "Young Nothosaurus",
+        "rarity": "Comum",
+        "theme": "Dinossauro/Réptil",
+        "desc": "Réptil marinho esguio verde-oliva com pescoço longo em blocos, quatro patas com membranas e studs dorsais.",
+        "customImg": ""
+      },
+      {
+        "slot": "05",
+        "namePT": "Selkie-Foca",
+        "nameEN": "Seal Selkie",
+        "rarity": "Comum",
+        "theme": "Mitologia",
+        "desc": "Foca encantada branco-prateada em blocos arredondados low-poly, colar de conchas azuis e olhos quadrados brilhantes.",
+        "customImg": ""
+      },
+      {
+        "slot": "06",
+        "namePT": "Peixe-Bússola",
+        "nameEN": "Compass Fish",
+        "rarity": "Incomum",
+        "theme": "Inventado",
+        "desc": "Corpo circular de bronze polido com mostrador branco, agulha vermelha giratória no topo e studs laterais.",
+        "customImg": ""
+      },
+      {
+        "slot": "07",
+        "namePT": "Placodonte",
+        "nameEN": "Placodus",
+        "rarity": "Incomum",
+        "theme": "Dinossauro/Réptil",
+        "desc": "Réptil pré-histórico robusto marrom-escuro com carapaça pesada de studs, cauda curta e dentes frontais retos em bloco.",
+        "customImg": ""
+      },
+      {
+        "slot": "08",
+        "namePT": "Kappa-Costeiro",
+        "nameEN": "Coastal Kappa",
+        "rarity": "Incomum",
+        "theme": "Mitologia",
+        "desc": "Criatura anfíbia verde-esmeralda com casco de tartaruga nas costas, prato de água ciano brilhante no topo da cabeça e olhos quadrados.",
+        "customImg": ""
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "namePT": "Recifes de Coral",
+    "nameEN": "Coral Reefs",
+    "subtitle": "3 Comuns + 4 Incomuns + 1 Raro • Cores Tropicais",
+    "fish": [
+      {
+        "slot": "01",
+        "namePT": "Peixe-Cristal-Rosa",
+        "nameEN": "Pink Crystal Fish",
+        "rarity": "Comum",
+        "theme": "Inventado",
+        "desc": "Peixe pequeno facetado em blocos semitransparentes rosa-chiclete com studs cristalinos e brilho suave.",
+        "customImg": ""
+      },
+      {
+        "slot": "02",
+        "namePT": "Amonite-Colorido",
+        "nameEN": "Rainbow Ammonite",
+        "rarity": "Comum",
+        "theme": "Pré-histórico",
+        "desc": "Concha espiralada pré-histórica em degraus voxel com listras neon em laranja, azul e amarelo e tentáculos curtos.",
+        "customImg": ""
+      },
+      {
+        "slot": "03",
+        "namePT": "Peixe-Arco-Íris-Mítico",
+        "nameEN": "Mythic Rainbowfish",
+        "rarity": "Comum",
+        "theme": "Inventado",
+        "desc": "Corpo oval multicolorido em faixas de studs vibrantes que emite pequenas partículas brilhantes ao nadar.",
+        "customImg": ""
+      },
+      {
+        "slot": "04",
+        "namePT": "Tartaruga-Coral-Viva",
+        "nameEN": "Living Coral Turtle",
+        "rarity": "Incomum",
+        "theme": "Inventado",
+        "desc": "Tartaruga marinha turquesa carregando um jardim de corais rosa e roxos em blocos no casco com studs.",
+        "customImg": ""
+      },
+      {
+        "slot": "05",
+        "namePT": "Tanistrófeo",
+        "nameEN": "Tanystropheus",
+        "rarity": "Incomum",
+        "theme": "Dinossauro/Réptil",
+        "desc": "Réptil triássico verde-jade com pescoço absurdamente longo e fino em blocos sequenciais e olhos quadrados.",
+        "customImg": ""
+      },
+      {
+        "slot": "06",
+        "namePT": "Nereida-dos-Recifes",
+        "nameEN": "Reef Nereid",
+        "rarity": "Incomum",
+        "theme": "Mitologia",
+        "desc": "Espírito marinho azul-água com cauda escamada em studs brilhantes e cabelos de algas floridas.",
+        "customImg": ""
+      },
+      {
+        "slot": "07",
+        "namePT": "Celacanto-Dourado",
+        "nameEN": "Golden Coelacanth",
+        "rarity": "Incomum",
+        "theme": "Pré-histórico",
+        "desc": "Peixe fóssil-vivo blindado em escamas azul-escuro e ouro antigo com nadadeiras lobadas em blocos.",
+        "customImg": ""
+      },
+      {
+        "slot": "08",
+        "namePT": "Dragão-de-Coral",
+        "nameEN": "Coral Wyrm",
+        "rarity": "Raro",
+        "theme": "Inventado",
+        "desc": "Serpente marinha elegante feita de galhos de coral vermelho, laranja e branco com studs e aura tropical.",
+        "customImg": ""
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "namePT": "Floresta de Algas",
+    "nameEN": "Kelp Forest",
+    "subtitle": "1 Comum + 4 Incomuns + 3 Raros • Camuflagem Submersa",
+    "fish": [
+      {
+        "slot": "01",
+        "namePT": "Peixe-Folha-Mágica",
+        "nameEN": "Magic Leaf-Fish",
+        "rarity": "Comum",
+        "theme": "Inventado",
+        "desc": "Peixe achatado verde-esmeralda com nervuras neon luminosas em blocos que imita uma folha flutuante.",
+        "customImg": ""
+      },
+      {
+        "slot": "02",
+        "namePT": "Hibodo",
+        "nameEN": "Hybodus",
+        "rarity": "Incomum",
+        "theme": "Pré-histórico",
+        "desc": "Tubarão pré-histórico cinza-esverdeado com dois espinhos pontiagudos na frente das barbatanas dorsais.",
+        "customImg": ""
+      },
+      {
+        "slot": "03",
+        "namePT": "Cavalo-Kelpie",
+        "nameEN": "Kelpie Steed",
+        "rarity": "Incomum",
+        "theme": "Mitologia",
+        "desc": "Cavalo aquático verde-escuro coberto por crina de algas em blocos e olhos quadrados amarelo-brilhante.",
+        "customImg": ""
+      },
+      {
+        "slot": "04",
+        "namePT": "Polvo-Musgo",
+        "nameEN": "Moss Octopus",
+        "rarity": "Incomum",
+        "theme": "Inventado",
+        "desc": "Polvo verde-musgo texturizado com studs naturais, pequenos brotos luminosos na cabeça e 8 tentáculos.",
+        "customImg": ""
+      },
+      {
+        "slot": "05",
+        "namePT": "Mixossauro",
+        "nameEN": "Mixosaurus",
+        "rarity": "Incomum",
+        "theme": "Dinossauro/Réptil",
+        "desc": "Pequeno ictiossauro ágil listrado de verde-escuro e creme com focinho fino e barbatana dorsal em bloco.",
+        "customImg": ""
+      },
+      {
+        "slot": "06",
+        "namePT": "Bunyip-dos-Pântanos",
+        "nameEN": "Swamp Bunyip",
+        "rarity": "Raro",
+        "theme": "Mitologia",
+        "desc": "Criatura mitológica robusta marrom-escura com presas curvas brancas, dorso de studs e olhos brilhantes.",
+        "customImg": ""
+      },
+      {
+        "slot": "07",
+        "namePT": "Peixe-Árvore",
+        "nameEN": "Treefin",
+        "rarity": "Raro",
+        "theme": "Inventado",
+        "desc": "Peixe com tronco de madeira em blocos, studs na casca e galhos frondosos verde-claro no lugar das nadadeiras.",
+        "customImg": ""
+      },
+      {
+        "slot": "08",
+        "namePT": "Sarcosuchus-Jovem",
+        "nameEN": "Young Sarcosuchus",
+        "rarity": "Raro",
+        "theme": "Dinossauro/Réptil",
+        "desc": "Crocodilo gigante pré-histórico verde-oliva blindado com placas de studs no dorso e focinho longo.",
+        "customImg": ""
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "namePT": "Águas Costeiras",
+    "nameEN": "Coastal Waters",
+    "subtitle": "3 Incomuns + 4 Raros + 1 Épico • Predadores Velozes",
+    "fish": [
+      {
+        "slot": "01",
+        "namePT": "Peixe-Turbina",
+        "nameEN": "Turbine Fish",
+        "rarity": "Incomum",
+        "theme": "Inventado",
+        "desc": "Peixe prateado aerodinâmico com hélices douradas giratórias nas laterais e na cauda e studs metálicos.",
+        "customImg": ""
+      },
+      {
+        "slot": "02",
+        "namePT": "Arquelão",
+        "nameEN": "Archelon",
+        "rarity": "Incomum",
+        "theme": "Pré-histórico",
+        "desc": "Tartaruga marinha pré-histórica gigante com casco segmentado em couro escuro, studs e nadadeiras longas.",
+        "customImg": ""
+      },
+      {
+        "slot": "03",
+        "namePT": "Sereia-Cantora",
+        "nameEN": "Singing Siren",
+        "rarity": "Incomum",
+        "theme": "Mitologia",
+        "desc": "Criatura marinha com cauda escamada turquesa em blocos e notas musicais brilhantes flutuando ao redor.",
+        "customImg": ""
+      },
+      {
+        "slot": "04",
+        "namePT": "Ictiossauro",
+        "nameEN": "Ichthyosaurus",
+        "rarity": "Raro",
+        "theme": "Dinossauro/Réptil",
+        "desc": "Réptil marinho parecido com golfinho em azul-ardósia com olhos grandes quadrados e bico longo.",
+        "customImg": ""
+      },
+      {
+        "slot": "05",
+        "namePT": "Onchopristis",
+        "nameEN": "Onchopristis",
+        "rarity": "Raro",
+        "theme": "Pré-histórico",
+        "desc": "Peixe-serra gigante do Cretáceo marrom-cinza com focinho longo cheio de dentes farpados em blocos.",
+        "customImg": ""
+      },
+      {
+        "slot": "06",
+        "namePT": "Tritão-Guerreiro",
+        "nameEN": "Triton Warrior",
+        "rarity": "Raro",
+        "theme": "Mitologia",
+        "desc": "Guardião marinho azul-cobalto com armadura de studs segurando um tridente de ouro em blocos.",
+        "customImg": ""
+      },
+      {
+        "slot": "07",
+        "namePT": "Arraia-Espelho",
+        "nameEN": "Mirror Ray",
+        "rarity": "Raro",
+        "theme": "Inventado",
+        "desc": "Arraia lisa altamente reflexiva branco-prateada com bordas azul-neon e cauda longa em blocos.",
+        "customImg": ""
+      },
+      {
+        "slot": "08",
+        "namePT": "Espinossauro-Costeiro",
+        "nameEN": "Coastal Spinosaurus",
+        "rarity": "Épico",
+        "theme": "Dinossauro/Réptil",
+        "desc": "Dinossauro semi-aquático verde-petróleo com vela dorsal gigantesca listrada em laranja, studs e focinho longo.",
+        "customImg": ""
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "namePT": "Zona do Crepúsculo",
+    "nameEN": "Twilight Zone",
+    "subtitle": "1 Incomum + 4 Raros + 3 Épicos • Penumbra Azul",
+    "fish": [
+      {
+        "slot": "01",
+        "namePT": "Peixe-Vela-Cera",
+        "nameEN": "Wax-Candle Fish",
+        "rarity": "Incomum",
+        "theme": "Inventado",
+        "desc": "Peixe branco-marfim derretido em degraus voxel com um pavio aceso em chama azul no topo da cabeça.",
+        "customImg": ""
+      },
+      {
+        "slot": "02",
+        "namePT": "Dolichorhynchops",
+        "nameEN": "Dolichorhynchops",
+        "rarity": "Raro",
+        "theme": "Dinossauro/Réptil",
+        "desc": "Pliossauro rápido azul-escuro de pescoço curto, bico fino e quatro nadadeiras longas em blocos.",
+        "customImg": ""
+      },
+      {
+        "slot": "03",
+        "namePT": "Ningyo",
+        "nameEN": "Ningyo",
+        "rarity": "Raro",
+        "theme": "Mitologia",
+        "desc": "Carpa mística dourada e vermelha do folclore japonês com escamas de studs e aura brilhante.",
+        "customImg": ""
+      },
+      {
+        "slot": "04",
+        "namePT": "Lula-Relógio",
+        "nameEN": "Clockwork Squid",
+        "rarity": "Raro",
+        "theme": "Inventado",
+        "desc": "Lula feita de latão e vidro transparente mostrando engrenagens douradas girando dentro do manto.",
+        "customImg": ""
+      },
+      {
+        "slot": "05",
+        "namePT": "Enchodus",
+        "nameEN": "Enchodus",
+        "rarity": "Raro",
+        "theme": "Pré-histórico",
+        "desc": "Peixe pré-histórico prateado conhecido como arenque dente-de-sabre com presas frontais em blocos.",
+        "customImg": ""
+      },
+      {
+        "slot": "06",
+        "namePT": "Rusalka-das-Águas",
+        "nameEN": "Water Rusalka",
+        "rarity": "Épico",
+        "theme": "Mitologia",
+        "desc": "Espírito aquático translúcido azul-pálido com véus flutuantes em blocos e olhos brilhantes.",
+        "customImg": ""
+      },
+      {
+        "slot": "07",
+        "namePT": "Oftalmossauro",
+        "nameEN": "Ophthalmosaurus",
+        "rarity": "Épico",
+        "theme": "Dinossauro/Réptil",
+        "desc": "Réptil marinho azul-profundo com olhos quadrados gigantescos cercados por anéis ósseos.",
+        "customImg": ""
+      },
+      {
+        "slot": "08",
+        "namePT": "Peixe-Prisma-Lunar",
+        "nameEN": "Lunar Prism Fish",
+        "rarity": "Épico",
+        "theme": "Inventado",
+        "desc": "Peixe geométrico de cristal branco que refrata raios azul-celeste e violeta com studs brilhantes.",
+        "customImg": ""
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "namePT": "Mar Aberto",
+    "nameEN": "Open Ocean",
+    "subtitle": "3 Raros + 4 Épicos + 1 Lendário • Gigantes Pelágicos",
+    "fish": [
+      {
+        "slot": "01",
+        "namePT": "Peixe-Torpedo-Neon",
+        "nameEN": "Neon Torpedo Fish",
+        "rarity": "Raro",
+        "theme": "Inventado",
+        "desc": "Peixe metálico escuro aerodinâmico com faixas de energia ciano pulsante da cabeça à cauda.",
+        "customImg": ""
+      },
+      {
+        "slot": "02",
+        "namePT": "Xiphactinus",
+        "nameEN": "Xiphactinus",
+        "rarity": "Raro",
+        "theme": "Pré-histórico",
+        "desc": "Peixe predador gigante do Cretáceo azul-aço com mandíbula voltada para cima e dentes enormes.",
+        "customImg": ""
+      },
+      {
+        "slot": "03",
+        "namePT": "Capricórnio-Marinho",
+        "nameEN": "Sea-Capricorn",
+        "rarity": "Raro",
+        "theme": "Mitologia",
+        "desc": "Criatura mística branca e dourada com metade dianteira de cabra com chifres e cauda de peixe.",
+        "customImg": ""
+      },
+      {
+        "slot": "04",
+        "namePT": "Elasmossauro",
+        "nameEN": "Elasmosaurus",
+        "rarity": "Épico",
+        "theme": "Dinossauro/Réptil",
+        "desc": "Plesiossauro azul-marinho com um pescoço absurdamente longo composto por dezenas de blocos com studs.",
+        "customImg": ""
+      },
+      {
+        "slot": "05",
+        "namePT": "Baleia-Nuvem",
+        "nameEN": "Cloud Whale",
+        "rarity": "Épico",
+        "theme": "Inventado",
+        "desc": "Baleia branca fofa feita de nuvens em blocos fofos com pequenos raios dourados na barriga.",
+        "customImg": ""
+      },
+      {
+        "slot": "06",
+        "namePT": "Proteu-das-Ondas",
+        "nameEN": "Proteus of the Waves",
+        "rarity": "Épico",
+        "theme": "Mitologia",
+        "desc": "Divindade marinha anciã de barba branca fluida e manto feito de água viva azul-ciano.",
+        "customImg": ""
+      },
+      {
+        "slot": "07",
+        "namePT": "Cretoxyrhina",
+        "nameEN": "Cretoxyrhina",
+        "rarity": "Épico",
+        "theme": "Pré-histórico",
+        "desc": "Tubarão-Ginsu pré-histórico cinza-metálico robusto com barbatanas pontudas e dentes em lâmina.",
+        "customImg": ""
+      },
+      {
+        "slot": "08",
+        "namePT": "Cila-dos-Mares",
+        "nameEN": "Scylla of the Seas",
+        "rarity": "Lendário",
+        "theme": "Mitologia",
+        "desc": "Monstro marinho mitológico azul-escuro com seis pescoços serpentinos e tentáculos na base.",
+        "customImg": ""
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "namePT": "Zona Mesopelágica",
+    "nameEN": "Mesopelagic Zone",
+    "subtitle": "1 Raro + 4 Épicos + 3 Lendários • Bioluminescência",
+    "fish": [
+      {
+        "slot": "01",
+        "namePT": "Peixe-Lâmpada",
+        "nameEN": "Lightbulb Fish",
+        "rarity": "Raro",
+        "theme": "Inventado",
+        "desc": "Peixe pequeno com corpo de vidro rosqueado e filamento laranja neon brilhando no centro.",
+        "customImg": ""
+      },
+      {
+        "slot": "02",
+        "namePT": "Stethacanthus",
+        "nameEN": "Stethacanthus",
+        "rarity": "Épico",
+        "theme": "Pré-histórico",
+        "desc": "Tubarão primitivo marrom-escuro com uma estranha barbatana dorsal em formato de bigorna com studs.",
+        "customImg": ""
+      },
+      {
+        "slot": "03",
+        "namePT": "Vodyanoy",
+        "nameEN": "Vodyanoy",
+        "rarity": "Épico",
+        "theme": "Mitologia",
+        "desc": "Espírito eslavo das profundezas verde-escuro com barba longa de musgo e olhos brilhantes.",
+        "customImg": ""
+      },
+      {
+        "slot": "04",
+        "namePT": "Água-Viva-Plasma",
+        "nameEN": "Plasma Jellyfish",
+        "rarity": "Épico",
+        "theme": "Inventado",
+        "desc": "Domo transparente roxo-elétrico cheio de raios rosa e ciano estalando por dentro.",
+        "customImg": ""
+      },
+      {
+        "slot": "05",
+        "namePT": "Metriorhynchus",
+        "nameEN": "Metriorhynchus",
+        "rarity": "Épico",
+        "theme": "Dinossauro/Réptil",
+        "desc": "Crocodilo marinho pré-histórico azul-acinzentado com nadadeiras e cauda de peixe.",
+        "customImg": ""
+      },
+      {
+        "slot": "06",
+        "namePT": "Caríbdis",
+        "nameEN": "Charybdis",
+        "rarity": "Lendário",
+        "theme": "Mitologia",
+        "desc": "Criatura colossal em formato de redemoinho vivo azul-escuro com boca gigante cheia de dentes no centro.",
+        "customImg": ""
+      },
+      {
+        "slot": "07",
+        "namePT": "Shonisaurus",
+        "nameEN": "Shonisaurus",
+        "rarity": "Lendário",
+        "theme": "Dinossauro/Réptil",
+        "desc": "Ictiossauro gigantesco azul-petróleo de corpo profundo, studs dorsais e nadadeiras estreitas.",
+        "customImg": ""
+      },
+      {
+        "slot": "08",
+        "namePT": "Polvo-Neon-Cibernético",
+        "nameEN": "Cyber-Neon Octopus",
+        "rarity": "Lendário",
+        "theme": "Inventado",
+        "desc": "Polvo preto-fosco com circuitos luminosos magenta e ciano pulsando pelos 8 tentáculos.",
+        "customImg": ""
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "namePT": "Abismo Azul",
+    "nameEN": "Blue Abyss",
+    "subtitle": "3 Épicos + 4 Lendários + 1 Mítico • Safira Profunda",
+    "fish": [
+      {
+        "slot": "01",
+        "namePT": "Peixe-Safira-Viva",
+        "nameEN": "Living Sapphire Fish",
+        "rarity": "Épico",
+        "theme": "Inventado",
+        "desc": "Peixe esculpido em gemas de safira azul-profundo translúcida que solta brilhos a cada movimento.",
+        "customImg": ""
+      },
+      {
+        "slot": "02",
+        "namePT": "Eurypterus",
+        "nameEN": "Eurypterus",
+        "rarity": "Épico",
+        "theme": "Pré-histórico",
+        "desc": "Escorpião-marinho pré-histórico azul-ardósia com cauda em espigão e patas remadoras em blocos.",
+        "customImg": ""
+      },
+      {
+        "slot": "03",
+        "namePT": "Ondina-Azul",
+        "nameEN": "Blue Undine",
+        "rarity": "Épico",
+        "theme": "Mitologia",
+        "desc": "Elemental pura da água feita de blocos translúcidos azul-cobalto e espuma branca brilhante.",
+        "customImg": ""
+      },
+      {
+        "slot": "04",
+        "namePT": "Leedsichthys",
+        "nameEN": "Leedsichthys",
+        "rarity": "Lendário",
+        "theme": "Pré-histórico",
+        "desc": "O maior peixe ósseo da história, colosso azul-acinzentado com boca filtradora enorme e studs.",
+        "customImg": ""
+      },
+      {
+        "slot": "05",
+        "namePT": "Makara",
+        "nameEN": "Makara",
+        "rarity": "Lendário",
+        "theme": "Mitologia",
+        "desc": "Criatura mitológica hindu azul e ouro com cabeça de crocodilo, tromba curva e cauda ornamentada.",
+        "customImg": ""
+      },
+      {
+        "slot": "06",
+        "namePT": "Baleia-Cristal-Azul",
+        "nameEN": "Blue Crystal Whale",
+        "rarity": "Lendário",
+        "theme": "Inventado",
+        "desc": "Baleia imensa azul-índigo com o dorso coberto por grandes cristais de quartzo azul brilhante.",
+        "customImg": ""
+      },
+      {
+        "slot": "07",
+        "namePT": "Tilossauro",
+        "nameEN": "Tylosaurus",
+        "rarity": "Lendário",
+        "theme": "Dinossauro/Réptil",
+        "desc": "Mosassauro gigante azul-escuro com focinho alongado, studs dorsais e fileira dupla de dentes.",
+        "customImg": ""
+      },
+      {
+        "slot": "08",
+        "namePT": "Ryujin-Azul",
+        "nameEN": "Azure Ryujin",
+        "rarity": "Mítico",
+        "theme": "Mitologia",
+        "desc": "Dragão-rei dos mares oriental azul-safira e prata segurando uma pérola luminosa ciano.",
+        "customImg": ""
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "namePT": "Zona Batial",
+    "nameEN": "Bathyal Zone",
+    "subtitle": "1 Épico + 4 Lendários + 3 Míticos • Pressão Extrema",
+    "fish": [
+      {
+        "slot": "01",
+        "namePT": "Peixe-Gaiola",
+        "nameEN": "Lantern-Cage Fish",
+        "rarity": "Épico",
+        "theme": "Inventado",
+        "desc": "Costelas ósseas externas em blocos formando uma gaiola ao redor de uma chama azul flutuante.",
+        "customImg": ""
+      },
+      {
+        "slot": "02",
+        "namePT": "Basilosaurus",
+        "nameEN": "Basilosaurus",
+        "rarity": "Lendário",
+        "theme": "Pré-histórico",
+        "desc": "Baleia pré-histórica serpentina cinza-escura de corpo muito longo, studs e mandíbula dentada.",
+        "customImg": ""
+      },
+      {
+        "slot": "03",
+        "namePT": "Umibozu",
+        "nameEN": "Umibozu",
+        "rarity": "Lendário",
+        "theme": "Mitologia",
+        "desc": "Gigante sombrio do folclore japonês com cabeça lisa negra e dois olhos brancos brilhantes.",
+        "customImg": ""
+      },
+      {
+        "slot": "04",
+        "namePT": "Caranguejo-Cofre-Forte",
+        "nameEN": "Vault Crab",
+        "rarity": "Lendário",
+        "theme": "Inventado",
+        "desc": "Caranguejo blindado em aço escuro com uma porta de cofre e volante dourado giratório nas costas.",
+        "customImg": ""
+      },
+      {
+        "slot": "05",
+        "namePT": "Dakosaurus",
+        "nameEN": "Dakosaurus",
+        "rarity": "Lendário",
+        "theme": "Dinossauro/Réptil",
+        "desc": "Crocodilo marinho pré-histórico de cabeça curta e alta, chamado de Godzilla dos mares.",
+        "customImg": ""
+      },
+      {
+        "slot": "06",
+        "namePT": "Cipactli",
+        "nameEN": "Cipactli",
+        "rarity": "Mítico",
+        "theme": "Mitologia",
+        "desc": "Monstro marinho asteca primordial meio crocodilo e meio peixe com bocas nas articulações.",
+        "customImg": ""
+      },
+      {
+        "slot": "07",
+        "namePT": "Pliossauro-Predador",
+        "nameEN": "Predator Pliosaurus",
+        "rarity": "Mítico",
+        "theme": "Dinossauro/Réptil",
+        "desc": "Réptil marinho colossal de pescoço curto, cabeça gigantesca e quatro nadadeiras poderosas.",
+        "customImg": ""
+      },
+      {
+        "slot": "08",
+        "namePT": "Leviatã-Mecânico",
+        "nameEN": "Clockwork Leviathan",
+        "rarity": "Mítico",
+        "theme": "Inventado",
+        "desc": "Serpente marinha colosal feita de placas de bronze com studs, vapor e núcleo de energia azul.",
+        "customImg": ""
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "namePT": "Planície Abissal",
+    "nameEN": "Abyssal Plain",
+    "subtitle": "3 Lendários + 4 Míticos + 1 Exótico • Fauna do Fundo",
+    "fish": [
+      {
+        "slot": "01",
+        "namePT": "Peixe-Cogumelo",
+        "nameEN": "Mushroom Angler",
+        "rarity": "Lendário",
+        "theme": "Inventado",
+        "desc": "Peixe abissal escuro com um chapéu de cogumelo bioluminescente roxo brilhando nas costas.",
+        "customImg": ""
+      },
+      {
+        "slot": "02",
+        "namePT": "Anomalocaris",
+        "nameEN": "Anomalocaris",
+        "rarity": "Lendário",
+        "theme": "Pré-histórico",
+        "desc": "Predador cambriano segmentado roxo-avermelhado com abas laterais e dois apêndices frontais.",
+        "customImg": ""
+      },
+      {
+        "slot": "03",
+        "namePT": "Aspidochelone",
+        "nameEN": "Aspidochelone",
+        "rarity": "Lendário",
+        "theme": "Mitologia",
+        "desc": "Tartaruga mitológica gigante cujo casco parece uma ilha rochosa com árvores antigas em blocos.",
+        "customImg": ""
+      },
+      {
+        "slot": "04",
+        "namePT": "Cameroceras",
+        "nameEN": "Cameroceras",
+        "rarity": "Mítico",
+        "theme": "Pré-histórico",
+        "desc": "Cefalópode pré-histórico gigante com uma concha cônica reta de vários metros em degraus voxel.",
+        "customImg": ""
+      },
+      {
+        "slot": "05",
+        "namePT": "Bakunawa",
+        "nameEN": "Bakunawa",
+        "rarity": "Mítico",
+        "theme": "Mitologia",
+        "desc": "Dragão-serpente filipino comedor de luas com barbatanas em asas e escamas prateadas com studs.",
+        "customImg": ""
+      },
+      {
+        "slot": "06",
+        "namePT": "Tartaruga-Ilha-Mágica",
+        "nameEN": "Magic Island Turtle",
+        "rarity": "Mítico",
+        "theme": "Inventado",
+        "desc": "Tartaruga abissal carregando ruínas brilhantes e cristais flutuantes ciano sobre o casco.",
+        "customImg": ""
+      },
+      {
+        "slot": "07",
+        "namePT": "Titanoboa-Aquática",
+        "nameEN": "Aquatic Titanoboa",
+        "rarity": "Mítico",
+        "theme": "Pré-histórico",
+        "desc": "Serpente pré-histórica colossal verde-escura adaptada para deslizar no fundo do abismo.",
+        "customImg": ""
+      },
+      {
+        "slot": "08",
+        "namePT": "Deinosuchus-Abissal",
+        "nameEN": "Abyssal Deinosuchus",
+        "rarity": "Exótico",
+        "theme": "Dinossauro/Réptil",
+        "desc": "Crocodilo gigante do Cretáceo com placas blindadas negras, studs e olhos brilhando em âmbar.",
+        "customImg": ""
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "namePT": "Cânion Submarino",
+    "nameEN": "Submarine Canyon",
+    "subtitle": "1 Lendário + 4 Míticos + 3 Exóticos • Rocha & Magma",
+    "fish": [
+      {
+        "slot": "01",
+        "namePT": "Peixe-Broca",
+        "nameEN": "Drillfin",
+        "rarity": "Lendário",
+        "theme": "Inventado",
+        "desc": "Peixe blindado cinza-metálico com uma broca giratória dourada no lugar do focinho.",
+        "customImg": ""
+      },
+      {
+        "slot": "02",
+        "namePT": "Jaekelopterus",
+        "nameEN": "Jaekelopterus",
+        "rarity": "Mítico",
+        "theme": "Pré-histórico",
+        "desc": "O maior escorpião-marinho já existido, blindado em quitina negra com garras serrilhadas.",
+        "customImg": ""
+      },
+      {
+        "slot": "03",
+        "namePT": "Górgona-Marinha",
+        "nameEN": "Sea Gorgon",
+        "rarity": "Mítico",
+        "theme": "Mitologia",
+        "desc": "Criatura serpentina blindada com dezenas de enguias neon verdes no lugar dos cabelos.",
+        "customImg": ""
+      },
+      {
+        "slot": "04",
+        "namePT": "Dragão-Obsidiana",
+        "nameEN": "Obsidian Sea-Dragon",
+        "rarity": "Mítico",
+        "theme": "Inventado",
+        "desc": "Dragão marinho feito de vidro vulcânico negro com veios de lava laranja brilhante.",
+        "customImg": ""
+      },
+      {
+        "slot": "05",
+        "namePT": "Purussaurus",
+        "nameEN": "Purussaurus",
+        "rarity": "Mítico",
+        "theme": "Pré-histórico",
+        "desc": "Jacaré pré-histórico colossal de crânio largo e mandíbula esmagadora em blocos escuros.",
+        "customImg": ""
+      },
+      {
+        "slot": "06",
+        "namePT": "Hidra-de-Lerna",
+        "nameEN": "Lernaean Hydra",
+        "rarity": "Exótico",
+        "theme": "Mitologia",
+        "desc": "Monstro aquático de cinco cabeças serpentinas verde-escuras com olhos vermelhos brilhantes.",
+        "customImg": ""
+      },
+      {
+        "slot": "07",
+        "namePT": "Espinossauro-Vulcânico",
+        "nameEN": "Volcanic Spinosaurus",
+        "rarity": "Exótico",
+        "theme": "Dinossauro/Réptil",
+        "desc": "Espinossauro negro com a vela dorsal transformada em cristas de magma incandescente.",
+        "customImg": ""
+      },
+      {
+        "slot": "08",
+        "namePT": "Golem-Abissal-de-Magma",
+        "nameEN": "Magma Abyssal Golem",
+        "rarity": "Exótico",
+        "theme": "Inventado",
+        "desc": "Colosso marinho feito de rocha basáltica rachada com studs e núcleos de fogo azul.",
+        "customImg": ""
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "namePT": "Mar das Trevas",
+    "nameEN": "Sea of Darkness",
+    "subtitle": "3 Míticos + 4 Exóticos + 1 Divino • Sombras Vivas",
+    "fish": [
+      {
+        "slot": "01",
+        "namePT": "Peixe-Buraco-Negro",
+        "nameEN": "Blackhole Fish",
+        "rarity": "Mítico",
+        "theme": "Inventado",
+        "desc": "Esfera negra absoluta cercada por um disco de acreção roxo e branco girando em blocos.",
+        "customImg": ""
+      },
+      {
+        "slot": "02",
+        "namePT": "Rhizodus",
+        "nameEN": "Rhizodus",
+        "rarity": "Mítico",
+        "theme": "Pré-histórico",
+        "desc": "Peixe predador pré-histórico negro-acinzentado com dentes gigantescos brancos em blocos.",
+        "customImg": ""
+      },
+      {
+        "slot": "03",
+        "namePT": "Ketos-Sombrio",
+        "nameEN": "Shadow Cetus",
+        "rarity": "Mítico",
+        "theme": "Mitologia",
+        "desc": "Monstro marinho da mitologia grega feito de sombras densas e ossos brancos expostos.",
+        "customImg": ""
+      },
+      {
+        "slot": "04",
+        "namePT": "Dunkleosteus-Sombrio",
+        "nameEN": "Shadow Dunkleosteus",
+        "rarity": "Exótico",
+        "theme": "Pré-histórico",
+        "desc": "Peixe blindado pré-histórico com placas cranianas negras, studs e lâminas bucais violeta.",
+        "customImg": ""
+      },
+      {
+        "slot": "05",
+        "namePT": "Espectro-de-Davy-Jones",
+        "nameEN": "Davy Jones Wraith",
+        "rarity": "Exótico",
+        "theme": "Mitologia",
+        "desc": "Capitão fantasma abissal verde-espectral com barba de tentáculos e chapéu rúnico.",
+        "customImg": ""
+      },
+      {
+        "slot": "06",
+        "namePT": "Tubarão-Eclipsado",
+        "nameEN": "Eclipsed Shark",
+        "rarity": "Exótico",
+        "theme": "Inventado",
+        "desc": "Tubarão negro-veludo com contorno brilhante dourado e olhos quadrados brancos vazios.",
+        "customImg": ""
+      },
+      {
+        "slot": "07",
+        "namePT": "Mosassauro-das-Sombras",
+        "nameEN": "Shadow Mosasaurus",
+        "rarity": "Exótico",
+        "theme": "Dinossauro/Réptil",
+        "desc": "Mosassauro colosal feito de fumaça negra sólida com escamas roxo-neon e studs.",
+        "customImg": ""
+      },
+      {
+        "slot": "08",
+        "namePT": "Sedna-Divina",
+        "nameEN": "Divine Sedna",
+        "rarity": "Divino",
+        "theme": "Mitologia",
+        "desc": "Deusa inuit dos mares envolta em manto branco-gelo, coroa de ouro e aura azulada.",
+        "customImg": ""
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "namePT": "Zona Abissal",
+    "nameEN": "Abyssal Zone",
+    "subtitle": "3 Exóticos + 4 Divinos + 1 Celestial • Silhuetas & Paletas Únicas",
+    "fish": [
+      {
+        "slot": "01",
+        "namePT": "Peixe-Cálice-Dourado",
+        "nameEN": "Golden Chalice Fish",
+        "rarity": "Exótico",
+        "theme": "Inventado",
+        "blueprint": "chalice_fish",
+        "desc": "Corpo em formato de cálice real esculpido em ouro imperial (#F59E0B) com studs, incrustações de rubi carmesim (#DC2626), coroa dorsal pontiaguda e boca radiante.",
+        "customImg": ""
+      },
+      {
+        "slot": "02",
+        "namePT": "Livyatan-Melvillei",
+        "nameEN": "Livyatan Melvillei",
+        "rarity": "Exótico",
+        "theme": "Pré-histórico",
+        "blueprint": "livyatan",
+        "desc": "Cachalote colossal de carapaça negro-ardósia (#1E293B) e ventre marfim com studs, cicatrizes de âmbar incandescente e mandíbula armada com presas gigantes.",
+        "customImg": ""
+      },
+      {
+        "slot": "03",
+        "namePT": "Nereu-Sagrado",
+        "nameEN": "Sacred Nereus",
+        "rarity": "Exótico",
+        "theme": "Mitologia",
+        "blueprint": "nereus",
+        "desc": "Sábio ancião dos mares em armadura de pérola e verde-mar (#0D9488) com studs, barba longa de espuma, cauda serpentina e cetro de cristal ciano.",
+        "customImg": ""
+      },
+      {
+        "slot": "04",
+        "namePT": "Pégaso-Marinho",
+        "nameEN": "Sea Pegasus",
+        "rarity": "Divino",
+        "theme": "Mitologia",
+        "blueprint": "sea_pegasus",
+        "desc": "Corcel aquático branco-pérola empinado com chifre dourado, cascos erguidos, cauda enrolada de hipocampo e grandes asas emplumadas em degradê rosa-magenta (#F472B6).",
+        "customImg": ""
+      },
+      {
+        "slot": "05",
+        "namePT": "Baleia-Catedral",
+        "nameEN": "Cathedral Whale",
+        "rarity": "Divino",
+        "theme": "Inventado",
+        "blueprint": "cathedral_whale",
+        "desc": "Leviatã de mármore alabastro (#E2E8F0) e latão carregando uma catedral gótica no dorso com torres douradas, arcobotantes e vitrais multicoloridos luminosos.",
+        "customImg": ""
+      },
+      {
+        "slot": "06",
+        "namePT": "Plesiossauro-Aureolado",
+        "nameEN": "Haloed Plesiosaurus",
+        "rarity": "Divino",
+        "theme": "Dinossauro/Réptil",
+        "blueprint": "halo_plesio",
+        "desc": "Plesiossauro esguio azul-turquesa (#06B6D4) e marfim com pescoço longo em S, quatro nadadeiras largas e três auréolas solares giratórias.",
+        "customImg": ""
+      },
+      {
+        "slot": "07",
+        "namePT": "Aegir-Soberano",
+        "nameEN": "Sovereign Aegir",
+        "rarity": "Divino",
+        "theme": "Mitologia",
+        "blueprint": "aegir",
+        "desc": "Titã nórdico das tempestades em armadura pesada ferro-escuro (#0F172A) e bronze rúnico, elmo com chifres, barba trançada e machado-âncora elétrico.",
+        "customImg": ""
+      },
+      {
+        "slot": "08",
+        "namePT": "Bahamut-Celestial",
+        "nameEN": "Celestial Bahamut",
+        "rarity": "Celestial",
+        "theme": "Mitologia",
+        "blueprint": "bahamut",
+        "desc": "Peixe-dragão cósmico índigo-violeta (#4F46E5) repleto de constelações brilhantes, quatro asas cristalinas ciano, anéis solares dourados e olhar estelar.",
+        "customImg": ""
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "namePT": "Fossas Oceânicas",
+    "nameEN": "Oceanic Trenches",
+    "subtitle": "3 Divinos + 4 Celestiais + 1 Imortal • Fogo & Constelações",
+    "fish": [
+      {
+        "slot": "01",
+        "namePT": "Caranguejo-Sol",
+        "nameEN": "Sun-Core Crab",
+        "rarity": "Divino",
+        "theme": "Inventado",
+        "desc": "Caranguejo dourado incandescente carregando um pequeno sol brilhante em blocos nas costas.",
+        "customImg": ""
+      },
+      {
+        "slot": "02",
+        "namePT": "Quetzalcoatl-Marinho",
+        "nameEN": "Sea Quetzalcoatl",
+        "rarity": "Divino",
+        "theme": "Mitologia",
+        "desc": "Serpente emplumada azul-turquesa e ouro nadando com asas de luz divina e studs.",
+        "customImg": ""
+      },
+      {
+        "slot": "03",
+        "namePT": "Helicoprion-Dourado",
+        "nameEN": "Golden Helicoprion",
+        "rarity": "Divino",
+        "theme": "Pré-histórico",
+        "desc": "Tubarão pré-histórico branco e ouro com sua icônica serra espiral brilhante na mandíbula.",
+        "customImg": ""
+      },
+      {
+        "slot": "04",
+        "namePT": "Água-Viva-Supernova",
+        "nameEN": "Supernova Jellyfish",
+        "rarity": "Celestial",
+        "theme": "Inventado",
+        "desc": "Domo estelar em rosa, azul e branco cegante soltando poeira cósmica nos tentáculos.",
+        "customImg": ""
+      },
+      {
+        "slot": "05",
+        "namePT": "Yamata-no-Orochi",
+        "nameEN": "Yamata-no-Orochi",
+        "rarity": "Celestial",
+        "theme": "Mitologia",
+        "desc": "Dragão-serpente de oito cabeças em prata estelar e azul-noite com olhos brilhantes.",
+        "customImg": ""
+      },
+      {
+        "slot": "06",
+        "namePT": "Megalodon-Estelar",
+        "nameEN": "Starlight Megalodon",
+        "rarity": "Celestial",
+        "theme": "Pré-histórico",
+        "desc": "Megalodon gigantesco feito de céu noturno azul-índigo cheio de constelações douradas.",
+        "customImg": ""
+      },
+      {
+        "slot": "07",
+        "namePT": "Tiamat-dos-Mares",
+        "nameEN": "Tiamat of the Seas",
+        "rarity": "Celestial",
+        "theme": "Mitologia",
+        "desc": "Dragão-deusa primordial babilônica de cinco cabeças com escamas de nebulosa e ouro.",
+        "customImg": ""
+      },
+      {
+        "slot": "08",
+        "namePT": "Ouroboros-Imortal",
+        "nameEN": "Immortal Ouroboros",
+        "rarity": "Imortal",
+        "theme": "Mitologia",
+        "desc": "Serpente infinita de platina e chamas azuis eternas mordendo a própria cauda em blocos.",
+        "customImg": ""
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "namePT": "Abismo Profundo",
+    "nameEN": "Deep Abyss",
+    "subtitle": "3 Celestiais + 4 Imortais + 1 Etéreo • Entidades Eternas",
+    "fish": [
+      {
+        "slot": "01",
+        "namePT": "Peixe-Constelação",
+        "nameEN": "Constellation Fish",
+        "rarity": "Celestial",
+        "theme": "Inventado",
+        "desc": "Corpo transparente azul-noite onde estrelas douradas formam desenhos geométricos internos.",
+        "customImg": ""
+      },
+      {
+        "slot": "02",
+        "namePT": "Astraeus-Marinho",
+        "nameEN": "Sea Astraeus",
+        "rarity": "Celestial",
+        "theme": "Mitologia",
+        "desc": "Titã grego dos astros em forma de leviatã alado com asas feitas de estrelas brilhantes.",
+        "customImg": ""
+      },
+      {
+        "slot": "03",
+        "namePT": "Ictiossauro-Astral",
+        "nameEN": "Astral Ichthyosaurus",
+        "rarity": "Celestial",
+        "theme": "Dinossauro/Réptil",
+        "desc": "Ictiossauro prateado deixando um rastro longo de poeira estelar e auroras neon.",
+        "customImg": ""
+      },
+      {
+        "slot": "04",
+        "namePT": "Tartaruga-Eterna-do-Tempo",
+        "nameEN": "Eternal Time Turtle",
+        "rarity": "Imortal",
+        "theme": "Inventado",
+        "desc": "Tartaruga colosal de platina com um grande relógio astral girando no casco em blocos.",
+        "customImg": ""
+      },
+      {
+        "slot": "05",
+        "namePT": "Jörmungandr",
+        "nameEN": "Jormungandr",
+        "rarity": "Imortal",
+        "theme": "Mitologia",
+        "desc": "A Serpente do Mundo nórdica blindada em escamas eternas verde-jade e ouro antigo.",
+        "customImg": ""
+      },
+      {
+        "slot": "06",
+        "namePT": "Kronossauro-Imortal",
+        "nameEN": "Immortal Kronosaurus",
+        "rarity": "Imortal",
+        "theme": "Dinossauro/Réptil",
+        "desc": "Pliossauro gigante revestido em metal branco indestrutível e cristais ciano eternos.",
+        "customImg": ""
+      },
+      {
+        "slot": "07",
+        "namePT": "Poseidon-Abissal",
+        "nameEN": "Abyssal Poseidon",
+        "rarity": "Imortal",
+        "theme": "Mitologia",
+        "desc": "Rei absoluto dos oceanos com armadura de platina, coroa brilhante e tridente eterno.",
+        "customImg": ""
+      },
+      {
+        "slot": "08",
+        "namePT": "Fantasma-de-Cthulhu",
+        "nameEN": "Phantom of Cthulhu",
+        "rarity": "Etéreo",
+        "theme": "Mitologia",
+        "desc": "Entidade cósmica translúcida verde-espectral com asas de névoa e rosto de tentáculos.",
+        "customImg": ""
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "namePT": "Zona Hadal",
+    "nameEN": "Hadal Zone",
+    "subtitle": "3 Imortais + 4 Etéreos + 1 Transcendente • Energia Espiritual",
+    "fish": [
+      {
+        "slot": "01",
+        "namePT": "Polvo-Fênix",
+        "nameEN": "Phoenix Octopus",
+        "rarity": "Imortal",
+        "theme": "Inventado",
+        "desc": "Polvo eterno em chamas douradas e azuis subaquáticas que nunca se apagam.",
+        "customImg": ""
+      },
+      {
+        "slot": "02",
+        "namePT": "Dagon-Imortal",
+        "nameEN": "Immortal Dagon",
+        "rarity": "Imortal",
+        "theme": "Mitologia",
+        "desc": "Antigo deus-peixe colosal blindado em escamas de prata e olhos brilhando em turquesa.",
+        "customImg": ""
+      },
+      {
+        "slot": "03",
+        "namePT": "Liopleurodon-de-Platina",
+        "nameEN": "Platinum Liopleurodon",
+        "rarity": "Imortal",
+        "theme": "Dinossauro/Réptil",
+        "desc": "Predador jurássico gigante com placas de platina pura e núcleo de energia eterna.",
+        "customImg": ""
+      },
+      {
+        "slot": "04",
+        "namePT": "Baleia-Espectral",
+        "nameEN": "Spectral Whale",
+        "rarity": "Etéreo",
+        "theme": "Inventado",
+        "desc": "Baleia fantasmagórica azul-gelo translúcida com esqueleto espiritual brilhando dentro.",
+        "customImg": ""
+      },
+      {
+        "slot": "05",
+        "namePT": "Caronte-das-Profundezas",
+        "nameEN": "Charon of the Depths",
+        "rarity": "Etéreo",
+        "theme": "Mitologia",
+        "desc": "Barqueiro espectral encapuzado flutuando sobre uma gôndola de ossos e névoa ciano.",
+        "customImg": ""
+      },
+      {
+        "slot": "06",
+        "namePT": "Espinossauro-Fantasma",
+        "nameEN": "Phantom Spinosaurus",
+        "rarity": "Etéreo",
+        "theme": "Dinossauro/Réptil",
+        "desc": "Espinossauro feito de fumaça espiritual verde-água com vela dorsal de energia pura.",
+        "customImg": ""
+      },
+      {
+        "slot": "07",
+        "namePT": "Níðhöggr-Abissal",
+        "nameEN": "Abyssal Nidhogg",
+        "rarity": "Etéreo",
+        "theme": "Mitologia",
+        "desc": "Dragão nórdico espectral feito de névoa violeta e ossos luminosos translúcidos.",
+        "customImg": ""
+      },
+      {
+        "slot": "08",
+        "namePT": "Anjo-das-Marés",
+        "nameEN": "Tide Seraph",
+        "rarity": "Transcendente",
+        "theme": "Inventado",
+        "desc": "Ser celestial branco e ouro com seis asas de luz líquida e auréola prismática.",
+        "customImg": ""
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "namePT": "Fossa Esquecida",
+    "nameEN": "Forgotten Trench",
+    "subtitle": "3 Etéreos + 4 Transcendentes + 1 Arcano • Ascensão",
+    "fish": [
+      {
+        "slot": "01",
+        "namePT": "Peixe-Alma-Perdida",
+        "nameEN": "Lost Soul Fish",
+        "rarity": "Etéreo",
+        "theme": "Inventado",
+        "desc": "Pequena chama azul-pálida translúcida em formato de peixe cercada por partículas.",
+        "customImg": ""
+      },
+      {
+        "slot": "02",
+        "namePT": "Holandês-Voador-Submerso",
+        "nameEN": "Sunken Flying Dutchman",
+        "rarity": "Etéreo",
+        "theme": "Mitologia",
+        "desc": "Navio-fantasma vivo em forma de leviatã espectral verde-brilhante com velas rasgadas.",
+        "customImg": ""
+      },
+      {
+        "slot": "03",
+        "namePT": "Amonite-Espiritual",
+        "nameEN": "Spirit Ammonite",
+        "rarity": "Etéreo",
+        "theme": "Pré-histórico",
+        "desc": "Concha espiralada feita de vidro espiritual ciano flutuando sem peso em blocos.",
+        "customImg": ""
+      },
+      {
+        "slot": "04",
+        "namePT": "Dragão-de-Cristal-Puro",
+        "nameEN": "Pure Crystal Leviathan",
+        "rarity": "Transcendente",
+        "theme": "Inventado",
+        "desc": "Serpente marinha feita de diamantes brancos flutuantes unidos por raios dourados.",
+        "customImg": ""
+      },
+      {
+        "slot": "05",
+        "namePT": "Leviatã-Bíblico",
+        "nameEN": "Biblical Leviathan",
+        "rarity": "Transcendente",
+        "theme": "Mitologia",
+        "desc": "Monstro marinho supremo branco e ouro com escamas impenetráveis e aura radiante.",
+        "customImg": ""
+      },
+      {
+        "slot": "06",
+        "namePT": "Mosassauro-Ascendido",
+        "nameEN": "Ascended Mosasaurus",
+        "rarity": "Transcendente",
+        "theme": "Dinossauro/Réptil",
+        "desc": "Mosassauro branco-perolado com asas de luz pura e anéis geométricos dourados.",
+        "customImg": ""
+      },
+      {
+        "slot": "07",
+        "namePT": "Pontos-Primordial",
+        "nameEN": "Primordial Pontus",
+        "rarity": "Transcendente",
+        "theme": "Mitologia",
+        "desc": "Personificação grega do mar profundo feita de luz azul-celeste e ouro divino.",
+        "customImg": ""
+      },
+      {
+        "slot": "08",
+        "namePT": "Arquimago-Nautilus",
+        "nameEN": "Archmage Nautilus",
+        "rarity": "Arcano",
+        "theme": "Inventado",
+        "desc": "Concha roxa-escura ornamentada em ouro com círculos mágicos girando ao redor.",
+        "customImg": ""
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "namePT": "Reino Submerso",
+    "nameEN": "Sunken Kingdom",
+    "subtitle": "3 Transcendentes + 4 Arcanos + 1 Ancestral • Realeza Mística",
+    "fish": [
+      {
+        "slot": "01",
+        "namePT": "Peixe-Coroa-Real",
+        "nameEN": "Royal Crownfish",
+        "rarity": "Transcendente",
+        "theme": "Inventado",
+        "desc": "Peixe elegante branco e ouro usando uma coroa flutuante de luz pura em blocos.",
+        "customImg": ""
+      },
+      {
+        "slot": "02",
+        "namePT": "Atlas-Submerso",
+        "nameEN": "Sunken Atlas",
+        "rarity": "Transcendente",
+        "theme": "Mitologia",
+        "desc": "Titã marinho de mármore branco e ouro sustentando uma esfera de água luminosa.",
+        "customImg": ""
+      },
+      {
+        "slot": "03",
+        "namePT": "Arquelão-Iluminado",
+        "nameEN": "Enlightened Archelon",
+        "rarity": "Transcendente",
+        "theme": "Pré-histórico",
+        "desc": "Tartaruga pré-histórica branco-dourada irradiando anéis de energia celestial.",
+        "customImg": ""
+      },
+      {
+        "slot": "04",
+        "namePT": "Kraken-Arcano",
+        "nameEN": "Arcane Kraken",
+        "rarity": "Arcano",
+        "theme": "Mitologia",
+        "desc": "Polvo colossal púrpura-escuro com runas neon magenta gravadas em todos os tentáculos.",
+        "customImg": ""
+      },
+      {
+        "slot": "05",
+        "namePT": "Golem-de-Atlântida",
+        "nameEN": "Atlantean Rune-Golem",
+        "rarity": "Arcano",
+        "theme": "Inventado",
+        "desc": "Guardião antigo de pedra azulada e oricalco animado por cristais arcanos brilhantes.",
+        "customImg": ""
+      },
+      {
+        "slot": "06",
+        "namePT": "Pliossauro-Rúnico",
+        "nameEN": "Runic Pliosaurus",
+        "rarity": "Arcano",
+        "theme": "Dinossauro/Réptil",
+        "desc": "Pliossauro violeta-metálico coberto por selos mágicos brilhantes em ciano e rosa.",
+        "customImg": ""
+      },
+      {
+        "slot": "07",
+        "namePT": "Circe-dos-Mares",
+        "nameEN": "Sea Circe",
+        "rarity": "Arcano",
+        "theme": "Mitologia",
+        "desc": "Feiticeira marinha cercada por orbes arcanos roxos e manto de energia mística.",
+        "customImg": ""
+      },
+      {
+        "slot": "08",
+        "namePT": "Rei-Tiranossauro-Marinho",
+        "nameEN": "Sea-Tyrant Rex",
+        "rarity": "Ancestral",
+        "theme": "Dinossauro/Réptil",
+        "desc": "T-Rex aquático colosal de pedra fóssil antiga, ouro velho e chifres milenares.",
+        "customImg": ""
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "namePT": "Abismo Eterno",
+    "nameEN": "Eternal Abyss",
+    "subtitle": "3 Arcanos + 4 Ancestrais + 1 Cósmico • Eras Antigas & Cosmos",
+    "fish": [
+      {
+        "slot": "01",
+        "namePT": "Enguia-Cronos",
+        "nameEN": "Chronos Eel",
+        "rarity": "Arcano",
+        "theme": "Inventado",
+        "desc": "Serpente de energia violeta com engrenagens rúnicas e ponteiros de tempo brilhantes.",
+        "customImg": ""
+      },
+      {
+        "slot": "02",
+        "namePT": "Hécate-Abissal",
+        "nameEN": "Abyssal Hecate",
+        "rarity": "Arcano",
+        "theme": "Mitologia",
+        "desc": "Entidade mística de três faces cercada por tochas de fogo arcano roxo subaquático.",
+        "customImg": ""
+      },
+      {
+        "slot": "03",
+        "namePT": "Dunkleosteus-Arcano",
+        "nameEN": "Arcane Dunkleosteus",
+        "rarity": "Arcano",
+        "theme": "Pré-histórico",
+        "desc": "Peixe blindado púrpura com placas ósseas cobertas por runas brilhantes neon.",
+        "customImg": ""
+      },
+      {
+        "slot": "04",
+        "namePT": "Megalodon-Ancestral",
+        "nameEN": "Ancient Megalodon",
+        "rarity": "Ancestral",
+        "theme": "Pré-histórico",
+        "desc": "O primeiro Megalodon, colosso de rocha fóssil escura e veios de âmbar brilhante.",
+        "customImg": ""
+      },
+      {
+        "slot": "05",
+        "namePT": "Oceano-Titã",
+        "nameEN": "Titan Oceanus",
+        "rarity": "Ancestral",
+        "theme": "Mitologia",
+        "desc": "Titã primordial das águas com armadura de pedra milenar, ouro antigo e barba de espuma.",
+        "customImg": ""
+      },
+      {
+        "slot": "06",
+        "namePT": "Espinossauro-Imperador",
+        "nameEN": "Emperor Spinosaurus",
+        "rarity": "Ancestral",
+        "theme": "Dinossauro/Réptil",
+        "desc": "Espinossauro titânico com vela dorsal de cristais âmbar e placas ósseas ancestrais.",
+        "customImg": ""
+      },
+      {
+        "slot": "07",
+        "namePT": "Besta-Primeva-do-Fundo",
+        "nameEN": "Primeval Deep-Beast",
+        "rarity": "Ancestral",
+        "theme": "Inventado",
+        "desc": "Criatura colosal de obsidiana antiga e lava dourada adormecida desde a origem do mundo.",
+        "customImg": ""
+      },
+      {
+        "slot": "08",
+        "namePT": "Baleia-Galáxia",
+        "nameEN": "Galaxy Whale",
+        "rarity": "Cósmico",
+        "theme": "Inventado",
+        "desc": "Baleia colosal feita de galáxias espirais, nebulosas roxas e milhares de estrelas.",
+        "customImg": ""
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "namePT": "Profundezas Primordiais",
+    "nameEN": "Primordial Depths",
+    "subtitle": "3 Ancestrais + 4 Cósmicos + 1 Onipotente • Origem do Universo",
+    "fish": [
+      {
+        "slot": "01",
+        "namePT": "Trilobita-Titã",
+        "nameEN": "Titan Trilobite",
+        "rarity": "Ancestral",
+        "theme": "Pré-histórico",
+        "desc": "Trilobita gigantesco blindado em placas de pedra primordial e ouro antigo com studs.",
+        "customImg": ""
+      },
+      {
+        "slot": "02",
+        "namePT": "Tifão-Marinho",
+        "nameEN": "Sea Typhon",
+        "rarity": "Ancestral",
+        "theme": "Mitologia",
+        "desc": "Pai dos monstros em versão abissal com asas colossais e tempestade de lava dourada.",
+        "customImg": ""
+      },
+      {
+        "slot": "03",
+        "namePT": "Titanossauro-Aquático",
+        "nameEN": "Aquatic Titanosaurus",
+        "rarity": "Ancestral",
+        "theme": "Dinossauro/Réptil",
+        "desc": "Dinossauro saurópode marinho colosal de pescoço infinito com cristais fósseis nas costas.",
+        "customImg": ""
+      },
+      {
+        "slot": "04",
+        "namePT": "Kraken-Buraco-de-Minhoca",
+        "nameEN": "Wormhole Kraken",
+        "rarity": "Cósmico",
+        "theme": "Mitologia",
+        "desc": "Polvo cósmico com um portal dimensional girando no centro da cabeça e tentáculos estelares.",
+        "customImg": ""
+      },
+      {
+        "slot": "05",
+        "namePT": "Mosassauro-Cósmico",
+        "nameEN": "Cosmic Mosasaurus",
+        "rarity": "Cósmico",
+        "theme": "Dinossauro/Réptil",
+        "desc": "Mosassauro feito de espaço profundo negro com constelações brilhando nas escamas.",
+        "customImg": ""
+      },
+      {
+        "slot": "06",
+        "namePT": "Dragão-Nebulosa-Vortex",
+        "nameEN": "Vortex Nebula Dragon",
+        "rarity": "Cósmico",
+        "theme": "Inventado",
+        "desc": "Serpente cósmica feita de nuvens espaciais em rosa, azul e dourado brilhante.",
+        "customImg": ""
+      },
+      {
+        "slot": "07",
+        "namePT": "Nyx-Abissal",
+        "nameEN": "Abyssal Nyx",
+        "rarity": "Cósmico",
+        "theme": "Mitologia",
+        "desc": "Deusa primordial da noite com asas gigantescas feitas do próprio universo estrelado.",
+        "customImg": ""
+      },
+      {
+        "slot": "08",
+        "namePT": "Cronos-Onipotente",
+        "nameEN": "Omnipotent Chronos",
+        "rarity": "Onipotente",
+        "theme": "Mitologia",
+        "desc": "Senhor supremo do tempo em branco-dourado com anéis cósmicos e aura prismática.",
+        "customImg": ""
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "namePT": "Abismo Inexplorado",
+    "nameEN": "Unexplored Abyss",
+    "subtitle": "2 Ancestrais + 3 Cósmicos + 3 Onipotentes • Clímax Final",
+    "fish": [
+      {
+        "slot": "01",
+        "namePT": "Leviatã-Gênesis",
+        "nameEN": "Genesis Leviathan",
+        "rarity": "Ancestral",
+        "theme": "Mitologia",
+        "desc": "Primeiro dragão marinho da criação feito de rocha primordial, ouro e água pura.",
+        "customImg": ""
+      },
+      {
+        "slot": "02",
+        "namePT": "Apex-Predador-Zero",
+        "nameEN": "Apex Predator Zero",
+        "rarity": "Ancestral",
+        "theme": "Dinossauro/Réptil",
+        "desc": "Híbrido pré-histórico supremo blindado em ossos antigos e cristais de âmbar vivo.",
+        "customImg": ""
+      },
+      {
+        "slot": "03",
+        "namePT": "Jörmungandr-Cósmico",
+        "nameEN": "Cosmic Jormungandr",
+        "rarity": "Cósmico",
+        "theme": "Mitologia",
+        "desc": "Serpente cósmica colosal feita de galáxias inteiras envoltas em poeira estelar dourada.",
+        "customImg": ""
+      },
+      {
+        "slot": "04",
+        "namePT": "Espinossauro-Supernova",
+        "nameEN": "Supernova Spinosaurus",
+        "rarity": "Cósmico",
+        "theme": "Dinossauro/Réptil",
+        "desc": "Espinossauro cósmico cuja vela dorsal é uma explosão estelar em azul, magenta e branco.",
+        "customImg": ""
+      },
+      {
+        "slot": "05",
+        "namePT": "Serafim-das-Estrelas",
+        "nameEN": "Star-Sea Seraph",
+        "rarity": "Cósmico",
+        "theme": "Inventado",
+        "desc": "Entidade espacial alada com seis asas feitas de constelações e núcleo solar brilhante.",
+        "customImg": ""
+      },
+      {
+        "slot": "06",
+        "namePT": "Caos-Primordial",
+        "nameEN": "Primordial Chaos",
+        "rarity": "Onipotente",
+        "theme": "Mitologia",
+        "desc": "Entidade suprema de energia branca, negra e dourada mutável com anéis divinos.",
+        "customImg": ""
+      },
+      {
+        "slot": "07",
+        "namePT": "Ômega-Megalodon",
+        "nameEN": "Omega Megalodon",
+        "rarity": "Onipotente",
+        "theme": "Pré-histórico",
+        "desc": "Tubarão supremo branco-divino e ouro com mandíbula de luz pura e aura arco-íris.",
+        "customImg": ""
+      },
+      {
+        "slot": "08",
+        "namePT": "O-Arquiteto-dos-Oceanos",
+        "nameEN": "The Ocean Architect",
+        "rarity": "Onipotente",
+        "theme": "Inventado",
+        "desc": "Criatura final do jogo: leviatã colosal branco, negro e ouro com asas galácticas, coroa solar e olhos prismáticos.",
+        "customImg": ""
+      }
+    ]
+  }
+]
