@@ -28,7 +28,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
-supabase_schema.sql
 
 # IMPORTANTE: não ignore supabase_schema.sql nem GAME_DOCUMENTATION.md:
 # o front importa os dois com ?raw no build.
