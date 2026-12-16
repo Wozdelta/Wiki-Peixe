@@ -23,15 +23,17 @@ const EQUIP_DIST = [
 ];
 
 function FeaturedFishThumb({ fish, customUrl }) {
-    const [imgErr, setImgErr] = useState(false);
-    const url = !imgErr ? customUrl || fish.customImg : '';
-    if (url && url.trim()) {
+    // Guarda qual URL falhou (e não um booleano), para tentar de novo quando a foto do Supabase chegar
+    const [failedUrl, setFailedUrl] = useState('');
+    const isUsable = u => typeof u === 'string' && /^(https?:|data:|blob:|\/)/.test(u.trim());
+    const candidate = [customUrl, fish.customImg].find(isUsable) || '';
+    if (candidate && candidate !== failedUrl) {
         return (
             <img
-                src={url}
+                src={candidate}
                 alt={fish.nameEN}
-                className="max-w-full max-h-full object-contain drop-shadow-lg"
-                onError={() => setImgErr(true)}
+                className="max-w-full max-h-full object-contain drop-shadow-lg rounded-xl"
+                onError={() => setFailedUrl(candidate)}
             />
         );
     }
