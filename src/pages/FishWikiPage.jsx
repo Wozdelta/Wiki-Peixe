@@ -25,6 +25,7 @@ import { INDEX_AREAS_DATA } from '../data/gameDocsData';
 import { openDataEditor } from '../data/siteStore';
 import { RobloxAssetImg } from '../components/RobloxAssetImg';
 import { EditDataButton, ExportMdMenu } from '../components/DataActions';
+import { FastImg } from '../components/FastImg';
 import {
     downloadMarkdown,
     fishAreaToMarkdown,
@@ -180,8 +181,9 @@ function WikiFishCard({
             {/* Peixe centralizado */}
             <div className={`${large ? 'w-24 h-24' : 'w-20 h-20'} flex items-center justify-center my-1 transition-all`}>
                 {hasCustom ? (
-                    <img
+                    <FastImg
                         src={fish.customImg}
+                        width={large ? 96 : 80}
                         alt={fish.nameEN}
                         className="max-w-full max-h-full object-contain drop-shadow-[0_3px_4px_rgba(0,0,0,0.35)]"
                         onError={() => setImgError(true)}
@@ -267,8 +269,9 @@ function TablePreviewBox({
             }}
         >
             {hasCustom ? (
-                <img
+                <FastImg
                     src={fish.customImg}
+                    width={64}
                     alt={fish.nameEN}
                     className="fish-icon-img"
                     onError={() => setImgError(true)}

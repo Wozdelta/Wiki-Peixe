@@ -7,6 +7,7 @@ import { RobloxAssetImg } from '../components/RobloxAssetImg';
 import { EditDataButton, ExportMdMenu } from '../components/DataActions';
 import { Odometer } from '../components/Motion';
 import { datasetToMarkdown, fishCatalogSummaryMarkdown, projectStatsMarkdown } from '../utils/exportMarkdown';
+import { FastImg } from '../components/FastImg';
 
 const SCRIPT_DIST = [
     { name: 'ModuleScripts', count: PROJECT_STATS.moduleScripts, color: '#38bdf8' },
@@ -29,8 +30,10 @@ function FeaturedFishThumb({ fish, customUrl }) {
     const candidate = [customUrl, fish.customImg].find(isUsable) || '';
     if (candidate && candidate !== failedUrl) {
         return (
-            <img
+            <FastImg
                 src={candidate}
+                width={96}
+                eager
                 alt={fish.nameEN}
                 className="max-w-full max-h-full object-contain drop-shadow-lg rounded-xl"
                 onError={() => setFailedUrl(candidate)}

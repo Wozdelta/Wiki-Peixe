@@ -12,6 +12,7 @@ import { LiquidSelect } from './LiquidSelect';
 import SUPABASE_SQL_SCHEMA from '../supabase_schema.sql?raw';
 import { INDEX_AREAS_DATA } from './data/gameDocsData';
 import { downloadMarkdown, fishToMarkdown, slugify } from './utils/exportMarkdown';
+import { FastImg } from './components/FastImg';
 
 const ARCHETYPES = [
     ['auto', 'Automático (IA)'],
@@ -162,8 +163,10 @@ export function PhotoModal({
                         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-sky-400/5 via-transparent to-indigo-500/5" />
                         <div ref={canvasDownloadRef} className="relative w-36 h-36 flex items-center justify-center">
                             {hasCustom ? (
-                                <img
+                                <FastImg
                                     src={fish.customImg}
+                                    width={192}
+                                    eager
                                     alt={fish.nameEN}
                                     className="w-full h-full object-contain rounded-xl drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)] transition-transform duration-300 hover:scale-105"
                                     onError={() => setImgFailed(true)}
