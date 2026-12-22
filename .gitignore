@@ -44,3 +44,6 @@ desktop.ini
 *.swp
 
 GameDocumentation_PescaRNG.zip
+
+# Netlify
+.netlify/

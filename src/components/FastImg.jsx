@@ -1,17 +1,17 @@
 import { useEffect, useState } from 'react';
 
-// Larguras liberadas no otimizador da Vercel (precisam bater com "images.sizes" do vercel.json)
+// Larguras geradas pelo otimizador (poucas opções = mais acertos de cache no CDN)
 const SIZES = [128, 256, 384, 640, 1080];
 const SUPABASE_PUBLIC = /^https:\/\/[a-z0-9-]+\.supabase\.co\/storage\/v1\/object\/public\//i;
 
 /**
- * Versão otimizada (WebP redimensionado e cacheado no CDN da Vercel) de uma imagem do bucket.
- * No `vite dev` o endpoint /_vercel/image não existe, então usa a URL original.
+ * Versão otimizada (WebP redimensionado e cacheado no Netlify Image CDN) de uma imagem do bucket.
+ * No `vite dev` o endpoint /.netlify/images não existe, então usa a URL original.
  */
 export function optimizedImageUrl(url, width = 256, quality = 75) {
     if (!url || import.meta.env.DEV || !SUPABASE_PUBLIC.test(url)) return url;
     const w = SIZES.find(s => s >= width) || SIZES[SIZES.length - 1];
-    return `/_vercel/image?url=${encodeURIComponent(url)}&w=${w}&q=${quality}`;
+    return `/.netlify/images?url=${encodeURIComponent(url)}&w=${w}&q=${quality}`;
 }
 
 /**

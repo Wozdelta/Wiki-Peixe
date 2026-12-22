@@ -15,7 +15,8 @@
     "mermaid": "^12.4.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "recharts": "^3.11.3"
+    "recharts": "^3.11.3",
+    "serverless-http": "^4.0.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.0",

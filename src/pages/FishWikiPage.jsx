@@ -511,7 +511,10 @@ export function FishWikiPage({ initialFishSlug, onFishSlugClosed }) {
         return () => {
             cancelled = true;
         };
-    }, [getFishInfo, showToast]);
+        // Carrega só uma vez: getFishInfo muda a cada setCatalogData e, como dependência,
+        // faria esta busca rodar em loop. Aqui ele sempre recebe o catálogo explicitamente.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [showToast]);
 
     const handleSelectFish = useCallback((areaId, slot) => {
         setSelectedTarget({ areaId: String(areaId), slot });

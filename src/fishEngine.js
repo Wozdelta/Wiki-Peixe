@@ -862,7 +862,7 @@ export function AreaBiomeCanvas({ areaId, className = 'w-20 h-20' }) {
 }
 
 // =========================================================================
-// CLIENTE DE API (/api/* -> Node Express / Vercel + Supabase)
+// CLIENTE DE API (/api/* -> Express em Netlify Function + Supabase)
 // =========================================================================
 export const api = {
     async fetchHealth() {
