@@ -5,6 +5,53 @@ import { LiquidSelect } from '../LiquidSelect';
 import { RobloxAssetImg } from '../components/RobloxAssetImg';
 import { EditDataButton, ExportMdMenu } from '../components/DataActions';
 import { datasetToMarkdown, rowToMarkdown, slugify } from '../utils/exportMarkdown';
+import { PROGRESSION_ZONES } from '../data/gameDocsData';
+import { bigUnitName, compactBig, exactBig, fmtNum, ZONES_MAX_DEPTH, zoneStuds } from '../data/wikiMath';
+
+// Só o TEXTO exibido em português. A key (código interno) não muda.
+const BAIT_PT_NAMES = {
+    'Bau do Tesouro': 'Baú do Tesouro',
+    CarEngine: 'Motor de Carro',
+    ShipAnchor: 'Âncora de Navio',
+    StoneStatue: 'Estátua de Pedra',
+    TRexSkull: 'Crânio de T-Rex',
+    AncientObelisk: 'Obelisco Antigo',
+    ShippingContainer: 'Contêiner',
+    Car: 'Carro',
+    Airplane: 'Avião',
+    GiantBoulder: 'Pedregulho Gigante',
+    UprightPiano: 'Piano',
+    Pyramid: 'Pirâmide',
+    Meteor: 'Meteoro',
+    Planet: 'Planeta',
+    Star: 'Estrela',
+    BlackHole: 'Buraco Negro',
+    Singularity: 'Singularidade',
+};
+
+export function baitNamePT(b) {
+    return b.namePT || BAIT_PT_NAMES[b.key] || b.key;
+}
+
+/** Zona mais funda que a isca alcança (a profundidade da isca é o limite; a real depende da força e da barra). */
+export function baitDeepestZone(b) {
+    const depth = Number(b.depth) || 0;
+    const reached = PROGRESSION_ZONES.filter(z => zoneStuds(z).from < depth);
+    const zone = reached[reached.length - 1] || null;
+    return { zone, beyond: depth > ZONES_MAX_DEPTH };
+}
+
+function BaitZoneNote({ bait, compact }) {
+    const { zone, beyond } = baitDeepestZone(bait);
+    return (
+        <div className={compact ? 'text-[10.5px] leading-snug' : 'text-xs leading-relaxed'}>
+            <span className="text-slate-400">Zona mais funda: </span>
+            <strong className="text-sky-200">{zone ? `${zone.id} • ${zone.name}` : '—'}</strong>
+            {zone && !zone.enabled && <span className="text-slate-500"> (desativada)</span>}
+            {beyond && <div className="text-amber-200/90">Além das zonas com peixes disponíveis hoje</div>}
+        </div>
+    );
+}
 
 const BAIT_FALLBACK_ICON = {
     Airplane: Plane,
@@ -36,7 +83,7 @@ export function BaitsPage({ selectedKey, onNavigate }) {
         const q = search.trim().toLowerCase();
         return BAITS_DATA.filter(b => {
             if (rarityFilter !== 'all' && b.rarity !== rarityFilter) return false;
-            if (q && !`${b.label} ${b.key} ${b.rarity} ${b.assetId}`.toLowerCase().includes(q)) return false;
+            if (q && !`${b.label} ${baitNamePT(b)} ${b.key} ${b.rarity} ${b.assetId}`.toLowerCase().includes(q)) return false;
             return true;
         });
     }, [rarityFilter, search]);
@@ -95,6 +142,7 @@ export function BaitsPage({ selectedKey, onNavigate }) {
                                     Isca #{detailBait.id} • Key: {detailBait.key}
                                 </span>
                                 <h1 className="font-roblox text-3xl font-bold text-white mt-1">{detailBait.label}</h1>
+                                <p className="text-sm text-slate-300">{baitNamePT(detailBait)}</p>
                             </div>
                         </div>
                         <div className="flex flex-wrap items-center gap-2">
@@ -125,13 +173,17 @@ export function BaitsPage({ selectedKey, onNavigate }) {
                         </div>
                     </div>
 
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                        <div className="bg-slate-950/60 border border-white/10 rounded-2xl p-3" title={`${exactBig(detailBait.priceExact)} ${bigUnitName(detailBait.priceExact)}`}>
+                            <div className="text-[11px] text-slate-400">Preço</div>
+                            <div className="text-base font-bold text-emerald-300 font-mono">{compactBig(detailBait.priceExact)}</div>
+                        </div>
                         <div className="bg-slate-950/60 border border-white/10 rounded-2xl p-3">
                             <div className="text-[11px] text-slate-400">Peso</div>
                             <div className="text-base font-bold text-white">{detailBait.weight.toLocaleString('pt-BR')} kg</div>
                         </div>
                         <div className="bg-slate-950/60 border border-white/10 rounded-2xl p-3">
-                            <div className="text-[11px] text-slate-400">Profundidade Máx.</div>
+                            <div className="text-[11px] text-slate-400">Profundidade máx. da isca</div>
                             <div className="text-base font-bold text-sky-300">{detailBait.depth.toLocaleString('pt-BR')} studs</div>
                         </div>
                         <div className="bg-slate-950/60 border border-white/10 rounded-2xl p-3">
@@ -142,6 +194,13 @@ export function BaitsPage({ selectedKey, onNavigate }) {
                             <div className="text-[11px] text-slate-400">Asset ID</div>
                             <div className="text-xs font-mono text-slate-200 mt-1">{detailBait.assetId}</div>
                         </div>
+                    </div>
+
+                    <div className="bg-slate-950/50 border border-white/10 rounded-2xl p-4 space-y-1.5">
+                        <BaitZoneNote bait={detailBait} />
+                        <p className="text-[11px] text-slate-500">
+                            A profundidade da isca é o limite dela: a profundidade real também depende da força e da barra.
+                        </p>
                     </div>
 
                     <div className="bg-slate-950/50 border border-white/10 rounded-2xl p-4 space-y-3">
@@ -181,7 +240,7 @@ export function BaitsPage({ selectedKey, onNavigate }) {
                         <p className="text-xs sm:text-sm text-slate-400 mt-1">
                             Fonte: <code className="text-sky-300 font-mono">BaitShopConfig</code> +{' '}
                             <code className="text-sky-300 font-mono">FishingConfig.BAITS</code>. O peso define a
-                            profundidade máxima e velocidade de afundamento.
+                            profundidade máxima e velocidade de afundamento. A profundidade da isca é o limite dela: a real também depende da força e da barra.
                         </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
@@ -272,14 +331,21 @@ export function BaitsPage({ selectedKey, onNavigate }) {
                                     })()}
                                 </div>
                                 <div className="min-w-0">
-                                    <h3 className="text-sm font-bold text-white truncate">{bait.label}</h3>
-                                    <p className="text-[11px] font-mono text-slate-400 truncate">{bait.key}</p>
+                                    <h3 className="text-sm font-bold text-white leading-tight">{bait.label}</h3>
+                                    <p className="text-[11px] text-slate-400 leading-tight">{baitNamePT(bait)}</p>
+                                    <p
+                                        className="text-base font-bold font-mono text-emerald-300 mt-0.5"
+                                        title={`${exactBig(bait.priceExact)} ${bigUnitName(bait.priceExact)}`}
+                                    >
+                                        {compactBig(bait.priceExact)}
+                                    </p>
                                 </div>
                             </div>
                             <div className="flex items-center justify-between text-[11px] text-slate-300 pt-2 border-t border-white/10">
-                                <span>{bait.weight.toLocaleString('pt-BR')} kg</span>
-                                <span className="font-mono text-sky-300">{bait.depth.toLocaleString('pt-BR')} studs</span>
+                                <span>{fmtNum(bait.weight)} kg</span>
+                                <span className="font-mono text-sky-300">{fmtNum(bait.depth)} studs</span>
                             </div>
+                            <BaitZoneNote bait={bait} compact />
                         </button>
                     );
                 })}

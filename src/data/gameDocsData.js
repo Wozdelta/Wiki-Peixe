@@ -3,6 +3,7 @@
 // Estes valores são o padrão: ao abrir o site, src/data/siteStore.js substitui o conteúdo
 // destes arrays pelos dados salvos no Supabase (tabelas wiki_*), mantendo as mesmas referências.
 import catalogAreas from '../../shared/catalog.json';
+import { compactBig } from './bigFormat';
 
 export const PROJECT_STATS = {
     name: 'Pesca RNG',
@@ -52,6 +53,10 @@ export const PROJECT_STATS_LABELS = {
     fishingZones: 'Zonas de pesca',
     activeFishingZones: 'Zonas de pesca ativas',
     interfaces: 'Interfaces',
+    serverStorageScripts: 'Scripts guardados (ServerStorage)',
+    serverStorageLocalScripts: 'LocalScripts guardados (ServerStorage)',
+    serverStorageModuleScripts: 'ModuleScripts guardados (ServerStorage)',
+    scriptsCountedAt: 'Data da contagem de scripts',
 };
 
 export const RODS_DATA = [
@@ -255,16 +260,9 @@ function getPriceMult(id) {
     return 6;
 }
 
+// Abrevia como o jogo: arredonda a 2 casas a partir do valor exato (22.115M → $22.12M).
 export function formatBigCompact(bigIntVal) {
-    if (bigIntVal === 0n) return 'Free';
-    const str = bigIntVal.toString();
-    const suffixes = ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi', 'Sx', 'Sp', 'Oc', 'No', 'Dc', 'Ud', 'Dd', 'Td', 'Qad', 'Qid'];
-    const tier = Math.floor((str.length - 1) / 3);
-    if (tier === 0) return `$${str}`;
-    const suffix = suffixes[tier] || `e${tier * 3}`;
-    const lead = str.slice(0, str.length - tier * 3);
-    const dec = str.slice(str.length - tier * 3, str.length - tier * 3 + 2).replace(/0+$/, '');
-    return `$${lead}${dec ? '.' + dec : ''}${suffix}`;
+    return compactBig(bigIntVal);
 }
 
 export function getXpRequiredForLevel(level) {

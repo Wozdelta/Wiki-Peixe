@@ -9,7 +9,8 @@ const SUPABASE_PUBLIC = /^https:\/\/[a-z0-9-]+\.supabase\.co\/storage\/v1\/objec
  * No `vite dev` o endpoint /.netlify/images não existe, então usa a URL original.
  */
 export function optimizedImageUrl(url, width = 256, quality = 75) {
-    if (!url || import.meta.env.DEV || !SUPABASE_PUBLIC.test(url)) return url;
+    if (!url || !SUPABASE_PUBLIC.test(url)) return url;
+    if (import.meta.env.DEV) return `/__dev-img?url=${encodeURIComponent(url)}`;
     const w = SIZES.find(s => s >= width) || SIZES[SIZES.length - 1];
     return `/.netlify/images?url=${encodeURIComponent(url)}&w=${w}&q=${quality}`;
 }

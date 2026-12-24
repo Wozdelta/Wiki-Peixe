@@ -35,7 +35,7 @@ export const RARITY_EN = {
     'Raro': 'Rare',
     'Épico': 'Epic',
     'Lendário': 'Legendary',
-    'Mítico': 'Mythic',
+    'Mítico': 'Mythical',
     'Exótico': 'Exotic',
     'Divino': 'Divine',
     'Celestial': 'Celestial',
@@ -43,7 +43,7 @@ export const RARITY_EN = {
     'Etéreo': 'Ethereal',
     'Transcendente': 'Transcendent',
     'Arcano': 'Arcane',
-    'Ancestral': 'Ancestral',
+    'Ancestral': 'Ancient',
     'Cósmico': 'Cosmic',
     'Onipotente': 'Omnipotent',
 };
@@ -871,8 +871,9 @@ export const api = {
         if (!ct.includes('application/json')) return { ok: false, apiMissing: true };
         return { ...(await res.json().catch(() => ({}))), status: res.status };
     },
-    async fetchState() {
-        const res = await fetch('/api/state', { cache: 'no-store' });
+    async fetchState(fresh = false) {
+        // Sem "fresh" a resposta vem do cache do CDN (o Supabase é consultado no máximo 1x por minuto)
+        const res = await fetch(fresh ? `/api/state?fresh=${Date.now()}` : '/api/state');
         const ct = res.headers.get('content-type') || '';
         if (!ct.includes('application/json')) return { ok: false, apiMissing: true, status: res.status };
         return { ...(await res.json().catch(() => ({}))), httpOk: res.ok, status: res.status };

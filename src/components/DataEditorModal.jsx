@@ -52,6 +52,20 @@ function colorForPicker(value) {
 
 function FieldInput({ field, value, onChange }) {
     const base = 'liquid-input w-full rounded-xl px-3 py-2 text-xs';
+    if (field.type === 'select') {
+        return (
+            <select value={value ?? ''} onChange={e => onChange(e.target.value)} className={base}>
+                {(field.options || []).map(opt => {
+                    const o = typeof opt === 'string' ? { value: opt, label: opt } : opt;
+                    return (
+                        <option key={o.value} value={o.value}>
+                            {o.label}
+                        </option>
+                    );
+                })}
+            </select>
+        );
+    }
     if (field.type === 'bool') {
         return (
             <label className="flex items-center gap-2 text-xs text-slate-200 cursor-pointer select-none">
@@ -438,6 +452,7 @@ export function DataEditorModal() {
                                                     value={draft[field.name]}
                                                     onChange={v => setDraft(d => ({ ...d, [field.name]: v }))}
                                                 />
+                                                {field.help && <span className="block text-[10px] text-slate-500 leading-snug">{field.help}</span>}
                                             </label>
                                         ))}
                                     </div>

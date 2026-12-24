@@ -20,6 +20,8 @@ import {
     RODS_DATA,
     SIZE_MUTATIONS,
 } from './gameDocsData';
+import { derivedProjectStats } from './wikiMath';
+import { SITE_PAGES, SITE_SETTINGS } from './siteContent';
 
 export const SITE_SCHEMA = schema;
 export const DATASET_KEYS = Object.keys(schema);
@@ -49,6 +51,8 @@ const LIVE = {
     dumbbells: DUMBBELLS_DATA,
     projectStats: PROJECT_STATS_ROWS,
     documents: DOCUMENTS_DATA,
+    pages: SITE_PAGES,
+    settings: SITE_SETTINGS,
 };
 
 // Cópia dos valores padrão (para "restaurar padrão" e para enviar ao banco)
@@ -59,7 +63,8 @@ const HYDRATORS = {
 };
 
 let version = 0;
-let status = { state: 'idle', text: 'Dados padrão (offline)', fromDb: {} };
+// 'loading' até a primeira resposta do banco: a interface mostra cartões cinza em vez de dado antigo
+let status = { state: 'loading', text: 'Carregando dados do banco…', fromDb: {}, loaded: false };
 const listeners = new Set();
 
 function emit() {
@@ -160,7 +165,14 @@ function replaceLive(key, rows) {
     arr.length = 0;
     arr.push(...next);
     if (key === 'projectStats') syncProjectStats();
+    applyDerivedStats();
 }
+
+// Contagens nunca são digitadas à mão: sempre recalculadas a partir das listas de dados.
+function applyDerivedStats() {
+    Object.assign(PROJECT_STATS, derivedProjectStats());
+}
+applyDerivedStats();
 
 // Converte a linha para o formato enviado ao backend (somente campos do schema)
 function serializeRow(key, row) {
@@ -176,7 +188,7 @@ function serializeRow(key, row) {
 }
 
 async function requestJson(url, options) {
-    const res = await fetch(url, { cache: 'no-store', ...options });
+    const res = await fetch(url, options);
     let data = {};
     try {
         data = await res.json();
@@ -197,7 +209,7 @@ export function loadSiteData(force = false) {
     if (loadPromise && !force) return loadPromise;
     loadPromise = (async () => {
         try {
-            const data = await requestJson('/api/site-data');
+            const data = await requestJson(force ? `/api/site-data?fresh=${Date.now()}` : '/api/site-data');
             const fromDb = {};
             for (const key of DATASET_KEYS) {
                 const rows = data.datasets?.[key];
@@ -214,9 +226,11 @@ export function loadSiteData(force = false) {
                     : 'Dados do site salvos no Supabase',
                 fromDb,
                 missingTables: missing,
+                loaded: true,
             };
         } catch (err) {
-            status = { state: 'warn', text: `Banco indisponível: ${err.message}`, fromDb: {} };
+            status = { state: 'error', text: `Banco indisponível: ${err.message}`, fromDb: {}, loaded: true, failed: true };
+            loadPromise = null;
         }
         emit();
         return status;

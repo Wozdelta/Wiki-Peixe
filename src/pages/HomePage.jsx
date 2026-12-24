@@ -9,19 +9,10 @@ import { Odometer } from '../components/Motion';
 import { datasetToMarkdown, fishCatalogSummaryMarkdown, projectStatsMarkdown } from '../utils/exportMarkdown';
 import { FastImg } from '../components/FastImg';
 
-const SCRIPT_DIST = [
-    { name: 'ModuleScripts', count: PROJECT_STATS.moduleScripts, color: '#38bdf8' },
-    { name: 'LocalScripts', count: PROJECT_STATS.localScripts, color: '#818cf8' },
-    { name: 'Scripts (Server)', count: PROJECT_STATS.scripts, color: '#34d399' },
-];
+import { fmtNum, siteCounts } from '../data/wikiMath';
+import { fillCounts, getSetting } from '../data/siteContent';
 
-const EQUIP_DIST = [
-    { name: 'Halteres', count: PROJECT_STATS.dumbbells, color: '#f59e0b' },
-    { name: 'Iscas', count: PROJECT_STATS.baits, color: '#38bdf8' },
-    { name: 'Varas', count: PROJECT_STATS.rods, color: '#a855f7' },
-    { name: 'Mutações', count: PROJECT_STATS.mutations, color: '#ec4899' },
-    { name: 'Profundidades', count: PROJECT_STATS.indexAreas, color: '#10b981' },
-];
+const num = v => Number(v) || 0;
 
 function FeaturedFishThumb({ fish, customUrl }) {
     // Guarda qual URL falhou (e não um booleano), para tentar de novo quando a foto do Supabase chegar
@@ -44,6 +35,11 @@ function FeaturedFishThumb({ fish, customUrl }) {
 }
 
 export function HomePage({ onNavigate, onOpenSearch }) {
+    const heroTitle = (() => {
+        const t = fillCounts(getSetting('homeTitle', 'Explore as profundezas do oceano.'));
+        const m = /^(.*?)(\S+?)([.!?]*)$/.exec(t.trim());
+        return m ? { head: m[1], last: m[2], tail: m[3] } : { head: t, last: '', tail: '' };
+    })();
     const featuredFish = INITIAL_DATA[0]?.fish?.slice(0, 3) || [];
     const [cloudImages, setCloudImages] = useState({});
 
@@ -53,20 +49,47 @@ export function HomePage({ onNavigate, onOpenSearch }) {
         }).catch(() => {});
     }, []);
 
+    const c = siteCounts();
+    const S = PROJECT_STATS;
+    const gameScripts = num(S.scripts) + num(S.localScripts) + num(S.moduleScripts);
+    const storedScripts = num(S.serverStorageScripts) + num(S.serverStorageLocalScripts) + num(S.serverStorageModuleScripts);
+    const SCRIPT_DIST = [
+        { name: 'ModuleScripts', count: num(S.moduleScripts), color: '#38bdf8' },
+        { name: 'LocalScripts', count: num(S.localScripts), color: '#818cf8' },
+        { name: 'Scripts', count: num(S.scripts), color: '#34d399' },
+    ];
+    const EQUIP_DIST = [
+        { name: 'Peixes no jogo', count: c.liveFish, color: '#34d399' },
+        { name: 'Mutações', count: c.mutations, color: '#ec4899' },
+        { name: 'Varas', count: c.rods, color: '#a855f7' },
+        { name: 'Iscas', count: c.baits, color: '#38bdf8' },
+        { name: 'Halteres', count: c.dumbbells, color: '#f59e0b' },
+        { name: 'Áreas', count: c.areas, color: '#10b981' },
+    ];
+
     const bentoCards = [
         {
             title: 'Catálogo de Peixes',
-            desc: '22 áreas e 176 criaturas planejadas (5 ativas no Roblox), com render 3D Stud e bucket Supabase.',
-            count: `${PROJECT_STATS.plannedWikiFish} Wiki / ${PROJECT_STATS.activeFishSpecies} Ativos`,
+            desc: `${c.liveFish} espécies no jogo hoje, de ${c.plannedFish} planejadas em ${c.areas} áreas (${c.prepFish} em preparação).`,
+            count: `${c.liveFish} no jogo / ${c.plannedFish}`,
             path: '/wiki/fish',
             icon: Fish,
             span: 'md:col-span-2',
             accent: 'from-sky-500/20 via-cyan-500/10 to-transparent',
         },
         {
+            title: 'Mutações & Tamanhos',
+            desc: `${c.mutations} mutações, ${c.sizes} tamanhos e ${c.rarities} raridades, com a chance real de cada uma por vara.`,
+            count: `${c.mutations} Mutações`,
+            path: '/wiki/mutations',
+            icon: Sparkles,
+            span: '',
+            accent: 'from-fuchsia-500/20 via-rose-500/10 to-transparent',
+        },
+        {
             title: 'Varas de Pesca',
-            desc: '21 varas catalogadas com preços exatos e chances reais de mutação.',
-            count: `${PROJECT_STATS.rods} Varas`,
+            desc: `${c.rods} varas com preço, chance mostrada e chance real de mutação.`,
+            count: `${c.rods} Varas`,
             path: '/wiki/rods',
             icon: Anchor,
             span: '',
@@ -74,53 +97,44 @@ export function HomePage({ onNavigate, onOpenSearch }) {
         },
         {
             title: 'Iscas & Pesos',
-            desc: '26 iscas da Minhoca à Singularity definindo profundidade e velocidade.',
-            count: `${PROJECT_STATS.baits} Iscas`,
+            desc: `${c.baits} iscas: peso, preço e até onde cada uma desce.`,
+            count: `${c.baits} Iscas`,
             path: '/wiki/baits',
             icon: Compass,
             span: '',
             accent: 'from-emerald-500/20 via-teal-500/10 to-transparent',
         },
         {
-            title: 'Profundidades do Oceano',
-            desc: 'Descida vertical pelas 22 regiões do Index e as 12 zonas reais de Progression.',
-            count: `${PROJECT_STATS.indexAreas} Áreas`,
-            path: '/wiki/depths',
-            icon: Layers,
-            span: '',
-            accent: 'from-blue-600/25 via-indigo-600/10 to-transparent',
-        },
-        {
-            title: 'Mutações & Raridades',
-            desc: '15 mutações visuais (2× a 100×), 10 tamanhos (até 75×) e 16 raridades.',
-            count: `${PROJECT_STATS.mutations} Mutações`,
-            path: '/wiki/mutations',
-            icon: Sparkles,
-            span: '',
-            accent: 'from-fuchsia-500/20 via-rose-500/10 to-transparent',
-        },
-        {
-            title: 'Treinamento & 80 Halteres',
-            desc: 'Curva completa de XP, preços e força ganha por nível.',
-            count: `${PROJECT_STATS.dumbbells} Níveis`,
-            path: '/wiki/dumbbells',
-            icon: Dumbbell,
-            span: '',
-            accent: 'from-amber-500/20 via-orange-500/10 to-transparent',
-        },
-        {
             title: 'Calculadoras & Comparador',
-            desc: 'Simule alcance, sorte, profundidade, renda de aquário e compare varas.',
-            count: 'Fórmulas Reais',
+            desc: 'Simule alcance, sorte, profundidade e compare varas lado a lado.',
+            count: 'Fórmulas do jogo',
             path: '/wiki/calculators',
             icon: Calculator,
             span: '',
             accent: 'from-cyan-500/20 via-sky-500/10 to-transparent',
         },
         {
-            title: 'Documentação Técnica (/developers)',
+            title: 'Profundidades do Oceano',
+            desc: `${c.areas} áreas do Index e ${c.zones} zonas de pesca (${c.activeZones} ativas e ${c.inactiveZones} desativadas).`,
+            count: `${c.areas} Áreas`,
+            path: '/wiki/depths',
+            icon: Layers,
+            span: '',
+            accent: 'from-blue-600/25 via-indigo-600/10 to-transparent',
+        },
+        {
+            title: `Treinamento & ${c.dumbbells} Halteres`,
+            desc: 'XP por nível, preço exato de cada halter e força ganha.',
+            count: `${c.dumbbells} Halteres`,
+            path: '/wiki/dumbbells',
+            icon: Dumbbell,
+            span: '',
+            accent: 'from-amber-500/20 via-orange-500/10 to-transparent',
+        },
+        {
+            title: 'Documentação Técnica',
             desc: 'GAME_DOCUMENTATION.md completo com arquitetura, scripts, Remotes e DataStore.',
-            count: `${PROJECT_STATS.scripts + PROJECT_STATS.localScripts + PROJECT_STATS.moduleScripts} Scripts`,
+            count: `${fmtNum(gameScripts)} scripts no jogo`,
             path: '/developers',
             icon: Terminal,
             span: 'md:col-span-2',
@@ -130,7 +144,7 @@ export function HomePage({ onNavigate, onOpenSearch }) {
 
     return (
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-8 space-y-10">
-            {/* Hero Cinematográfico */}
+            {/* Hero Cinematográfico (textos editáveis em Editar > Configurações do site) */}
             <section className="liquid-surface rounded-3xl p-6 sm:p-10 relative overflow-hidden">
                 <div className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-sky-500/15 blur-3xl" />
                 <div className="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-indigo-500/15 blur-3xl" />
@@ -139,21 +153,22 @@ export function HomePage({ onNavigate, onOpenSearch }) {
                     <div className="space-y-5">
                         <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-[11px] font-bold tracking-wider">
                             <BookOpen className="w-3.5 h-3.5" />
-                            OFFICIAL GAME WIKI & TECHNICAL DOCS
+                            {getSetting('homeBadge', 'OFFICIAL GAME WIKI & TECHNICAL DOCS')}
                         </span>
 
                         <h1 className="font-roblox text-3xl sm:text-5xl font-bold text-white leading-[1.1] tracking-tight">
-                            Explore as profundezas do{' '}
+                            {heroTitle.head}
                             <span className="bg-gradient-to-r from-sky-400 via-cyan-300 to-blue-500 bg-clip-text text-transparent">
-                                oceano
+                                {heroTitle.last}
                             </span>
-                            .
+                            {heroTitle.tail}
                         </h1>
 
                         <p className="text-sm sm:text-base text-slate-300 max-w-xl leading-relaxed">
-                            Enciclopédia oficial e documentação técnica completa de <strong>Pesca RNG</strong> (Place ID{' '}
-                            <code className="text-sky-300 font-mono text-xs">{PROJECT_STATS.placeId}</code>). Todos os
-                            números, fórmulas e catálogos são verificados diretamente no código-fonte do jogo.
+                            {fillCounts(getSetting('homeText', ''))}{' '}
+                            <span className="text-slate-500 text-xs">
+                                (Place ID <code className="text-sky-300 font-mono text-xs">{PROJECT_STATS.placeId}</code>)
+                            </span>
                         </p>
 
                         <div className="flex flex-wrap items-center gap-3">
@@ -238,12 +253,12 @@ export function HomePage({ onNavigate, onOpenSearch }) {
             {/* Faixa de Estatísticas Reais */}
             <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
                 {[
-                    { label: 'Scripts Totais', value: PROJECT_STATS.scripts + PROJECT_STATS.localScripts + PROJECT_STATS.moduleScripts, path: '/developers', icon: Terminal },
-                    { label: 'Varas', value: PROJECT_STATS.rods, path: '/wiki/rods', icon: Anchor },
-                    { label: 'Iscas', value: PROJECT_STATS.baits, path: '/wiki/baits', icon: Compass },
-                    { label: 'Halteres', value: PROJECT_STATS.dumbbells, path: '/wiki/dumbbells', icon: Dumbbell },
-                    { label: 'Profundidades', value: PROJECT_STATS.indexAreas, path: '/wiki/depths', icon: Layers },
-                    { label: 'Mutações', value: PROJECT_STATS.mutations, path: '/wiki/mutations', icon: Sparkles },
+                    { label: 'Espécies no jogo', value: c.liveFish, path: '/wiki/fish', icon: Fish },
+                    { label: 'Mutações', value: c.mutations, path: '/wiki/mutations', icon: Sparkles },
+                    { label: 'Varas', value: c.rods, path: '/wiki/rods', icon: Anchor },
+                    { label: 'Iscas', value: c.baits, path: '/wiki/baits', icon: Compass },
+                    { label: 'Zonas de pesca ativas', value: c.activeZones, path: '/wiki/depths', icon: Layers },
+                    { label: 'Halteres', value: c.dumbbells, path: '/wiki/dumbbells', icon: Dumbbell },
                 ].map(stat => {
                     const Icon = stat.icon;
                     return (
@@ -261,58 +276,6 @@ export function HomePage({ onNavigate, onOpenSearch }) {
                         </button>
                     );
                 })}
-            </section>
-
-            {/* Gráficos Reais do Projeto */}
-            <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div className="liquid-surface rounded-3xl p-5 space-y-4">
-                    <div>
-                        <h2 className="text-base font-bold text-white">Distribuição de Scripts no Roblox Studio</h2>
-                        <p className="text-xs text-slate-400">
-                            Contagem real: {PROJECT_STATS.scripts} Scripts, {PROJECT_STATS.localScripts} LocalScripts e{' '}
-                            {PROJECT_STATS.moduleScripts} ModuleScripts
-                        </p>
-                    </div>
-                    <div className="h-56">
-                        <ResponsiveContainer width="100%" height="100%">
-                            <PieChart>
-                                <Pie data={SCRIPT_DIST} dataKey="count" nameKey="name" cx="50%" cy="50%" innerRadius={50} outerRadius={82} paddingAngle={4}>
-                                    {SCRIPT_DIST.map(entry => (
-                                        <Cell key={entry.name} fill={entry.color} />
-                                    ))}
-                                </Pie>
-                                <Tooltip
-                                    contentStyle={{ background: '#0b1326', border: '1px solid rgba(148,163,184,0.2)', borderRadius: 12, fontSize: 12 }}
-                                />
-                            </PieChart>
-                        </ResponsiveContainer>
-                    </div>
-                </div>
-
-                <div className="liquid-surface rounded-3xl p-5 space-y-4">
-                    <div>
-                        <h2 className="text-base font-bold text-white">Quantidade de Conteúdo por Sistema</h2>
-                        <p className="text-xs text-slate-400">
-                            Itens reais verificados em RodCatalog, BaitShopConfig, TrainingDumbbellCatalog, MutationConfig e AreaConfig
-                        </p>
-                    </div>
-                    <div className="h-56">
-                        <ResponsiveContainer width="100%" height="100%">
-                            <BarChart data={EQUIP_DIST}>
-                                <XAxis dataKey="name" stroke="#94a3b8" fontSize={11} />
-                                <YAxis stroke="#94a3b8" fontSize={11} />
-                                <Tooltip
-                                    contentStyle={{ background: '#0b1326', border: '1px solid rgba(148,163,184,0.2)', borderRadius: 12, fontSize: 12 }}
-                                />
-                                <Bar dataKey="count" radius={[8, 8, 0, 0]}>
-                                    {EQUIP_DIST.map(entry => (
-                                        <Cell key={entry.name} fill={entry.color} />
-                                    ))}
-                                </Bar>
-                            </BarChart>
-                        </ResponsiveContainer>
-                    </div>
-                </div>
             </section>
 
             {/* Bento Grid */}
@@ -357,6 +320,62 @@ export function HomePage({ onNavigate, onOpenSearch }) {
                     })}
                 </div>
             </section>
+            {/* Gráficos Reais do Projeto */}
+            <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="liquid-surface rounded-3xl p-5 space-y-4">
+                    <div>
+                        <h2 className="text-base font-bold text-white">Scripts no Roblox Studio</h2>
+                        <p className="text-xs text-slate-400">
+                            No jogo: {fmtNum(S.scripts)} Scripts, {fmtNum(S.localScripts)} LocalScripts e {fmtNum(S.moduleScripts)} ModuleScripts ({fmtNum(gameScripts)}).
+                        </p>
+                        <p className="text-xs text-slate-500">
+                            Guardados em ServerStorage: {fmtNum(S.serverStorageScripts)} Scripts, {fmtNum(S.serverStorageLocalScripts)} LocalScripts e{' '}
+                            {fmtNum(S.serverStorageModuleScripts)} ModuleScripts ({fmtNum(storedScripts)}).
+                            {S.scriptsCountedAt ? ` Contagem em ${S.scriptsCountedAt}, no modo Edit (sem Play).` : ''}
+                        </p>
+                    </div>
+                    <div className="h-56">
+                        <ResponsiveContainer width="100%" height="100%">
+                            <PieChart>
+                                <Pie data={SCRIPT_DIST} dataKey="count" nameKey="name" cx="50%" cy="50%" innerRadius={50} outerRadius={82} paddingAngle={4}>
+                                    {SCRIPT_DIST.map(entry => (
+                                        <Cell key={entry.name} fill={entry.color} />
+                                    ))}
+                                </Pie>
+                                <Tooltip
+                                    contentStyle={{ background: '#0b1326', border: '1px solid rgba(148,163,184,0.2)', borderRadius: 12, fontSize: 12 }}
+                                />
+                            </PieChart>
+                        </ResponsiveContainer>
+                    </div>
+                </div>
+
+                <div className="liquid-surface rounded-3xl p-5 space-y-4">
+                    <div>
+                        <h2 className="text-base font-bold text-white">Quantidade de Conteúdo por Sistema</h2>
+                        <p className="text-xs text-slate-400">
+                            Contagens calculadas a partir dos dados da Wiki
+                        </p>
+                    </div>
+                    <div className="h-56">
+                        <ResponsiveContainer width="100%" height="100%">
+                            <BarChart data={EQUIP_DIST}>
+                                <XAxis dataKey="name" stroke="#94a3b8" fontSize={11} />
+                                <YAxis stroke="#94a3b8" fontSize={11} />
+                                <Tooltip
+                                    contentStyle={{ background: '#0b1326', border: '1px solid rgba(148,163,184,0.2)', borderRadius: 12, fontSize: 12 }}
+                                />
+                                <Bar dataKey="count" radius={[8, 8, 0, 0]}>
+                                    {EQUIP_DIST.map(entry => (
+                                        <Cell key={entry.name} fill={entry.color} />
+                                    ))}
+                                </Bar>
+                            </BarChart>
+                        </ResponsiveContainer>
+                    </div>
+                </div>
+            </section>
+
         </div>
     );
 }

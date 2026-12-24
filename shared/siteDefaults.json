@@ -1,0 +1,181 @@
+{
+  "pages": [
+    {
+      "key": "fish",
+      "kind": "builtin",
+      "route": "/wiki/fish",
+      "label": "Peixes",
+      "menuLabel": "Peixes ({live} no jogo / {planned})",
+      "title": "Peixes",
+      "description": "Catálogo dos {planned} peixes da Wiki: {live} no jogo, {prep} em preparação e {plannedOnly} planejados.",
+      "icon": "Fish",
+      "navGroup": "main",
+      "showInMobile": true,
+      "content": ""
+    },
+    {
+      "key": "home",
+      "kind": "builtin",
+      "route": "/home",
+      "label": "Início",
+      "menuLabel": "Início",
+      "title": "Início",
+      "description": "Wiki do Pesca RNG: peixes, mutações, varas, iscas e calculadoras com os números do jogo.",
+      "icon": "Home",
+      "navGroup": "main",
+      "showInMobile": true,
+      "content": ""
+    },
+    {
+      "key": "mutations",
+      "kind": "builtin",
+      "route": "/wiki/mutations",
+      "label": "Mutações",
+      "menuLabel": "Mutações ({mutations})",
+      "title": "Mutações",
+      "description": "Chance real de cada uma das {mutations} mutações por vara, tamanhos e raridades.",
+      "icon": "Sparkles",
+      "navGroup": "menu",
+      "showInMobile": true,
+      "content": ""
+    },
+    {
+      "key": "rods",
+      "kind": "builtin",
+      "route": "/wiki/rods",
+      "label": "Varas",
+      "menuLabel": "Varas ({rods})",
+      "title": "Varas",
+      "description": "{rods} varas com preço, chance mostrada e chance real de mutação.",
+      "icon": "Anchor",
+      "navGroup": "menu",
+      "showInMobile": true,
+      "content": ""
+    },
+    {
+      "key": "baits",
+      "kind": "builtin",
+      "route": "/wiki/baits",
+      "label": "Iscas",
+      "menuLabel": "Iscas ({baits})",
+      "title": "Iscas",
+      "description": "{baits} iscas: peso, preço e até que zona cada uma desce.",
+      "icon": "Compass",
+      "navGroup": "menu",
+      "showInMobile": true,
+      "content": ""
+    },
+    {
+      "key": "dumbbells",
+      "kind": "builtin",
+      "route": "/wiki/dumbbells",
+      "label": "Halteres",
+      "menuLabel": "Halteres ({dumbbells})",
+      "title": "Halteres",
+      "description": "Os {dumbbells} halteres com preço exato, XP por repetição e treino.",
+      "icon": "Dumbbell",
+      "navGroup": "menu",
+      "showInMobile": true,
+      "content": ""
+    },
+    {
+      "key": "rarities",
+      "kind": "builtin",
+      "route": "/wiki/rarities",
+      "label": "Raridades",
+      "menuLabel": "Raridades ({rarities})",
+      "title": "Raridades",
+      "description": "As {rarities} raridades e o multiplicador de renda de cada uma.",
+      "icon": "Gem",
+      "navGroup": "menu",
+      "showInMobile": false,
+      "content": ""
+    },
+    {
+      "key": "depths",
+      "kind": "builtin",
+      "route": "/wiki/depths",
+      "label": "Profundidades",
+      "menuLabel": "Profundidades ({areas})",
+      "title": "Profundidades",
+      "description": "{areas} áreas do Index e {zones} zonas de pesca ({activeZones} ativas e {inactiveZones} desativadas).",
+      "icon": "Layers",
+      "navGroup": "main",
+      "showInMobile": true,
+      "content": ""
+    },
+    {
+      "key": "calculators",
+      "kind": "builtin",
+      "route": "/wiki/calculators",
+      "label": "Calculadoras",
+      "menuLabel": "Calculadoras",
+      "title": "Calculadoras",
+      "description": "Calcule alcance, profundidade e sorte, e compare varas lado a lado.",
+      "icon": "Calculator",
+      "navGroup": "main",
+      "showInMobile": true,
+      "content": ""
+    },
+    {
+      "key": "developers",
+      "kind": "builtin",
+      "route": "/developers",
+      "label": "Docs Técnicos",
+      "menuLabel": "Docs Técnicos",
+      "title": "Docs Técnicos",
+      "description": "Documentação técnica do Pesca RNG: arquitetura, scripts, Remotes e DataStore.",
+      "icon": "Terminal",
+      "navGroup": "main",
+      "showInMobile": true,
+      "content": ""
+    }
+  ],
+  "settings": [
+    {
+      "key": "siteName",
+      "label": "Nome do site (topo)",
+      "value": "Pesca RNG"
+    },
+    {
+      "key": "siteBadge",
+      "label": "Selo ao lado do nome",
+      "value": "WIKI"
+    },
+    {
+      "key": "titleSuffix",
+      "label": "Sufixo do título da aba",
+      "value": "Pesca RNG Wiki"
+    },
+    {
+      "key": "defaultDescription",
+      "label": "Descrição padrão (SEO)",
+      "value": "Wiki do Pesca RNG com os números reais do jogo."
+    },
+    {
+      "key": "menuLabel",
+      "label": "Nome do menu de páginas",
+      "value": "Enciclopédia"
+    },
+    {
+      "key": "homeBadge",
+      "label": "Início: selo do topo",
+      "value": "OFFICIAL GAME WIKI & TECHNICAL DOCS"
+    },
+    {
+      "key": "homeTitle",
+      "label": "Início: título",
+      "value": "Explore as profundezas do oceano."
+    },
+    {
+      "key": "homeText",
+      "label": "Início: texto",
+      "value": "Enciclopédia oficial e documentação técnica completa de Pesca RNG: {live} espécies no jogo, {mutations} mutações e {rods} varas. Todos os números, fórmulas e catálogos são verificados diretamente no código-fonte do jogo."
+    },
+    {
+      "key": "footerText",
+      "label": "Rodapé",
+      "value": "Pesca RNG Wiki • os dados vêm do jogo e são atualizados pela equipe."
+    }
+  ]
+}

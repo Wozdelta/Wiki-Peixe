@@ -1,176 +1,628 @@
 {
-    "rods": {
-        "table": "wiki_rods",
-        "label": "Varas",
-        "pk": "key",
-        "titleField": "name",
-        "route": "/wiki/rods",
-        "fields": [
-            { "name": "number", "label": "Número", "type": "int" },
-            { "name": "key", "label": "Key (ID único)", "type": "text" },
-            { "name": "name", "label": "Nome", "type": "text" },
-            { "name": "rarity", "label": "Raridade", "type": "text" },
-            { "name": "currency", "label": "Moeda", "type": "text" },
-            { "name": "priceExact", "label": "Preço exato", "type": "bignum" },
-            { "name": "priceDisplay", "label": "Preço exibido", "type": "text" },
-            { "name": "mutPct", "label": "Chance de mutação (%)", "type": "float" },
-            { "name": "obtain", "label": "Obtenção", "type": "text" },
-            { "name": "assetId", "label": "Asset ID", "type": "text" },
-            { "name": "fxColor", "label": "Cor do efeito", "type": "color" }
+  "rods": {
+    "table": "wiki_rods",
+    "label": "Varas",
+    "pk": "key",
+    "titleField": "name",
+    "route": "/wiki/rods",
+    "fields": [
+      {
+        "name": "number",
+        "label": "Número",
+        "type": "int"
+      },
+      {
+        "name": "key",
+        "label": "Key (ID único)",
+        "type": "text"
+      },
+      {
+        "name": "name",
+        "label": "Nome",
+        "type": "text"
+      },
+      {
+        "name": "rarity",
+        "label": "Raridade",
+        "type": "text"
+      },
+      {
+        "name": "currency",
+        "label": "Moeda",
+        "type": "text"
+      },
+      {
+        "name": "priceExact",
+        "label": "Preço exato",
+        "type": "bignum"
+      },
+      {
+        "name": "priceDisplay",
+        "label": "Preço exibido",
+        "type": "text"
+      },
+      {
+        "name": "mutPct",
+        "label": "Chance de mutação (%)",
+        "type": "float"
+      },
+      {
+        "name": "obtain",
+        "label": "Obtenção",
+        "type": "text"
+      },
+      {
+        "name": "assetId",
+        "label": "Asset ID",
+        "type": "text"
+      },
+      {
+        "name": "fxColor",
+        "label": "Cor do efeito",
+        "type": "color"
+      }
+    ]
+  },
+  "baits": {
+    "table": "wiki_baits",
+    "label": "Iscas",
+    "pk": "id",
+    "titleField": "label",
+    "route": "/wiki/baits",
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "int"
+      },
+      {
+        "name": "key",
+        "label": "Key (nome interno)",
+        "type": "text"
+      },
+      {
+        "name": "label",
+        "label": "Nome",
+        "type": "text"
+      },
+      {
+        "name": "namePT",
+        "label": "Nome em português (exibido)",
+        "type": "text",
+        "column": "name_pt",
+        "help": "Só o texto exibido. A key (código interno) não muda."
+      },
+      {
+        "name": "rarity",
+        "label": "Raridade",
+        "type": "text"
+      },
+      {
+        "name": "weight",
+        "label": "Peso (kg)",
+        "type": "float"
+      },
+      {
+        "name": "depth",
+        "label": "Profundidade máx. (m)",
+        "type": "float"
+      },
+      {
+        "name": "priceExact",
+        "label": "Preço exato",
+        "type": "bignum"
+      },
+      {
+        "name": "assetId",
+        "label": "Asset ID",
+        "type": "text"
+      }
+    ]
+  },
+  "mutations": {
+    "table": "wiki_mutations",
+    "label": "Mutações",
+    "pk": "key",
+    "titleField": "name",
+    "route": "/wiki/mutations",
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "int"
+      },
+      {
+        "name": "key",
+        "label": "Key",
+        "type": "text"
+      },
+      {
+        "name": "name",
+        "label": "Nome (PT)",
+        "type": "text"
+      },
+      {
+        "name": "weight",
+        "label": "Peso (tickets)",
+        "type": "float"
+      },
+      {
+        "name": "multiplier",
+        "label": "Multiplicador",
+        "type": "float"
+      },
+      {
+        "name": "palette",
+        "label": "Paleta (cores separadas por vírgula)",
+        "type": "list"
+      },
+      {
+        "name": "seasonal",
+        "label": "Sazonal",
+        "type": "bool"
+      }
+    ]
+  },
+  "sizeMutations": {
+    "table": "wiki_size_mutations",
+    "label": "Tamanhos",
+    "pk": "name",
+    "titleField": "name",
+    "route": "/wiki/mutations",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Nome",
+        "type": "text"
+      },
+      {
+        "name": "tickets",
+        "label": "Tickets",
+        "type": "float"
+      },
+      {
+        "name": "scale",
+        "label": "Escala",
+        "type": "float"
+      },
+      {
+        "name": "bonus",
+        "label": "Bônus de venda (x)",
+        "type": "float"
+      }
+    ]
+  },
+  "rarities": {
+    "table": "wiki_rarities",
+    "label": "Raridades",
+    "pk": "name",
+    "titleField": "name",
+    "route": "/wiki/mutations",
+    "fields": [
+      {
+        "name": "rank",
+        "label": "Rank",
+        "type": "int"
+      },
+      {
+        "name": "name",
+        "label": "Nome (EN)",
+        "type": "text"
+      },
+      {
+        "name": "pt",
+        "label": "Nome (PT)",
+        "type": "text"
+      },
+      {
+        "name": "economy",
+        "label": "Multiplicador de economia",
+        "type": "float"
+      },
+      {
+        "name": "color",
+        "label": "Cor",
+        "type": "color"
+      }
+    ]
+  },
+  "indexAreas": {
+    "table": "wiki_index_areas",
+    "label": "Áreas do Index",
+    "pk": "order",
+    "titleField": "name",
+    "route": "/wiki/depths",
+    "fields": [
+      {
+        "name": "order",
+        "column": "area_order",
+        "label": "Ordem / Nº da área",
+        "type": "int"
+      },
+      {
+        "name": "id",
+        "column": "area_key",
+        "label": "Key",
+        "type": "text"
+      },
+      {
+        "name": "name",
+        "label": "Nome (EN)",
+        "type": "text"
+      },
+      {
+        "name": "namePT",
+        "column": "name_pt",
+        "label": "Nome (PT)",
+        "type": "text"
+      },
+      {
+        "name": "subtitle",
+        "label": "Subtítulo",
+        "type": "longtext"
+      },
+      {
+        "name": "color",
+        "label": "Cor (rgb ou hex)",
+        "type": "text"
+      },
+      {
+        "name": "assetId",
+        "label": "Asset ID",
+        "type": "text"
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "text"
+      }
+    ]
+  },
+  "progressionZones": {
+    "table": "wiki_progression_zones",
+    "label": "Zonas de Pesca",
+    "pk": "id",
+    "titleField": "name",
+    "route": "/wiki/depths",
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "int"
+      },
+      {
+        "name": "name",
+        "label": "Nome",
+        "type": "text"
+      },
+      {
+        "name": "minPct",
+        "label": "Início (%)",
+        "type": "float"
+      },
+      {
+        "name": "maxPct",
+        "label": "Fim (%)",
+        "type": "float"
+      },
+      {
+        "name": "rankFloor",
+        "label": "Rank mínimo",
+        "type": "int"
+      },
+      {
+        "name": "rankCeil",
+        "label": "Rank máximo",
+        "type": "int"
+      },
+      {
+        "name": "enabled",
+        "label": "Ativa",
+        "type": "bool"
+      }
+    ]
+  },
+  "activeFish": {
+    "table": "wiki_active_fish",
+    "label": "Peixes Ativos (Roblox)",
+    "pk": "id",
+    "titleField": "name",
+    "route": "/wiki/mutations",
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "int"
+      },
+      {
+        "name": "name",
+        "label": "Nome",
+        "type": "text"
+      },
+      {
+        "name": "key",
+        "label": "Key",
+        "type": "text"
+      },
+      {
+        "name": "rarity",
+        "label": "Raridade",
+        "type": "text"
+      },
+      {
+        "name": "weight",
+        "label": "Peso de sorteio",
+        "type": "float"
+      },
+      {
+        "name": "profile",
+        "label": "Perfil de nado",
+        "type": "text"
+      },
+      {
+        "name": "speed",
+        "label": "Velocidade",
+        "type": "float"
+      },
+      {
+        "name": "hz",
+        "label": "Frequência (Hz)",
+        "type": "float"
+      },
+      {
+        "name": "minSize",
+        "label": "Tamanho mín.",
+        "type": "float"
+      },
+      {
+        "name": "maxSize",
+        "label": "Tamanho máx.",
+        "type": "float"
+      },
+      {
+        "name": "rate",
+        "label": "Taxa ($/s)",
+        "type": "float"
+      },
+      {
+        "name": "sellBase",
+        "label": "Venda base",
+        "type": "float"
+      },
+      {
+        "name": "kg",
+        "label": "Peso (kg)",
+        "type": "float"
+      },
+      {
+        "name": "regions",
+        "label": "Regiões (números separados por vírgula)",
+        "type": "numlist"
+      }
+    ]
+  },
+  "dumbbells": {
+    "table": "wiki_dumbbells",
+    "label": "Halteres",
+    "pk": "id",
+    "titleField": "name",
+    "route": "/wiki/dumbbells",
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID / Nível",
+        "type": "int"
+      },
+      {
+        "name": "name",
+        "label": "Nome",
+        "type": "text"
+      },
+      {
+        "name": "modelName",
+        "label": "Nome do modelo",
+        "type": "text"
+      },
+      {
+        "name": "priceExact",
+        "label": "Preço exato",
+        "type": "bignum"
+      },
+      {
+        "name": "xpPerRep",
+        "label": "XP por repetição",
+        "type": "bignum"
+      }
+    ]
+  },
+  "projectStats": {
+    "table": "wiki_project_stats",
+    "label": "Estatísticas do Projeto",
+    "pk": "key",
+    "titleField": "label",
+    "route": "/home",
+    "fields": [
+      {
+        "name": "key",
+        "label": "Key",
+        "type": "text"
+      },
+      {
+        "name": "label",
+        "label": "Descrição",
+        "type": "text"
+      },
+      {
+        "name": "value",
+        "label": "Valor",
+        "type": "text"
+      }
+    ]
+  },
+  "documents": {
+    "table": "wiki_documents",
+    "label": "Documentos (Markdown)",
+    "pk": "key",
+    "titleField": "title",
+    "route": "/developers",
+    "fields": [
+      {
+        "name": "key",
+        "label": "Key",
+        "type": "text"
+      },
+      {
+        "name": "title",
+        "label": "Título",
+        "type": "text"
+      },
+      {
+        "name": "content",
+        "label": "Conteúdo (Markdown)",
+        "type": "markdown"
+      }
+    ]
+  },
+  "pages": {
+    "table": "wiki_pages",
+    "label": "Páginas e menu",
+    "pk": "key",
+    "titleField": "label",
+    "route": "/home",
+    "fields": [
+      {
+        "name": "key",
+        "label": "Key (endereço)",
+        "type": "text",
+        "help": "Páginas novas abrem em /p/<key>. Use letras minúsculas e hífen."
+      },
+      {
+        "name": "kind",
+        "label": "Tipo",
+        "type": "select",
+        "options": [
+          {
+            "value": "custom",
+            "label": "Página personalizada (Markdown)"
+          },
+          {
+            "value": "builtin",
+            "label": "Página do site (fixa)"
+          }
         ]
-    },
-    "baits": {
-        "table": "wiki_baits",
-        "label": "Iscas",
-        "pk": "id",
-        "titleField": "label",
-        "route": "/wiki/baits",
-        "fields": [
-            { "name": "id", "label": "ID", "type": "int" },
-            { "name": "key", "label": "Key (nome interno)", "type": "text" },
-            { "name": "label", "label": "Nome", "type": "text" },
-            { "name": "rarity", "label": "Raridade", "type": "text" },
-            { "name": "weight", "label": "Peso (kg)", "type": "float" },
-            { "name": "depth", "label": "Profundidade máx. (m)", "type": "float" },
-            { "name": "priceExact", "label": "Preço exato", "type": "bignum" },
-            { "name": "assetId", "label": "Asset ID", "type": "text" }
+      },
+      {
+        "name": "route",
+        "label": "Rota (páginas do site)",
+        "type": "text",
+        "help": "Só para páginas do tipo \"Página do site\". Ex.: /wiki/rods"
+      },
+      {
+        "name": "label",
+        "label": "Nome na barra do topo",
+        "type": "text"
+      },
+      {
+        "name": "menuLabel",
+        "label": "Nome no menu",
+        "type": "text",
+        "help": "Aceita {live}, {planned}, {prep}, {rods}, {baits}, {dumbbells}, {mutations}, {rarities}, {areas}, {zones}, {activeZones}, {inactiveZones}."
+      },
+      {
+        "name": "title",
+        "label": "Título da aba do navegador",
+        "type": "text"
+      },
+      {
+        "name": "description",
+        "label": "Descrição (SEO)",
+        "type": "longtext"
+      },
+      {
+        "name": "icon",
+        "label": "Ícone",
+        "type": "select",
+        "options": [
+          "FileText",
+          "Fish",
+          "Home",
+          "Sparkles",
+          "Anchor",
+          "Compass",
+          "Dumbbell",
+          "Gem",
+          "Layers",
+          "Calculator",
+          "Terminal",
+          "BookOpen",
+          "Star",
+          "Trophy",
+          "Map",
+          "Calendar",
+          "Gift",
+          "Users",
+          "Info",
+          "HelpCircle",
+          "Megaphone",
+          "Newspaper",
+          "Flame",
+          "Crown"
         ]
-    },
-    "mutations": {
-        "table": "wiki_mutations",
-        "label": "Mutações",
-        "pk": "key",
-        "titleField": "name",
-        "route": "/wiki/mutations",
-        "fields": [
-            { "name": "id", "label": "ID", "type": "int" },
-            { "name": "key", "label": "Key", "type": "text" },
-            { "name": "name", "label": "Nome (PT)", "type": "text" },
-            { "name": "weight", "label": "Peso (tickets)", "type": "float" },
-            { "name": "multiplier", "label": "Multiplicador", "type": "float" },
-            { "name": "palette", "label": "Paleta (cores separadas por vírgula)", "type": "list" },
-            { "name": "seasonal", "label": "Sazonal", "type": "bool" }
+      },
+      {
+        "name": "navGroup",
+        "label": "Onde aparece",
+        "type": "select",
+        "options": [
+          {
+            "value": "main",
+            "label": "Barra do topo"
+          },
+          {
+            "value": "menu",
+            "label": "Menu (Enciclopédia)"
+          },
+          {
+            "value": "hidden",
+            "label": "Escondida (só pelo link)"
+          }
         ]
-    },
-    "sizeMutations": {
-        "table": "wiki_size_mutations",
-        "label": "Tamanhos",
-        "pk": "name",
-        "titleField": "name",
-        "route": "/wiki/mutations",
-        "fields": [
-            { "name": "name", "label": "Nome", "type": "text" },
-            { "name": "tickets", "label": "Tickets", "type": "float" },
-            { "name": "scale", "label": "Escala", "type": "float" },
-            { "name": "bonus", "label": "Bônus de venda (x)", "type": "float" }
-        ]
-    },
-    "rarities": {
-        "table": "wiki_rarities",
-        "label": "Raridades",
-        "pk": "name",
-        "titleField": "name",
-        "route": "/wiki/mutations",
-        "fields": [
-            { "name": "rank", "label": "Rank", "type": "int" },
-            { "name": "name", "label": "Nome (EN)", "type": "text" },
-            { "name": "pt", "label": "Nome (PT)", "type": "text" },
-            { "name": "economy", "label": "Multiplicador de economia", "type": "float" },
-            { "name": "color", "label": "Cor", "type": "color" }
-        ]
-    },
-    "indexAreas": {
-        "table": "wiki_index_areas",
-        "label": "Áreas do Index",
-        "pk": "order",
-        "titleField": "name",
-        "route": "/wiki/depths",
-        "fields": [
-            { "name": "order", "column": "area_order", "label": "Ordem / Nº da área", "type": "int" },
-            { "name": "id", "column": "area_key", "label": "Key", "type": "text" },
-            { "name": "name", "label": "Nome (EN)", "type": "text" },
-            { "name": "namePT", "column": "name_pt", "label": "Nome (PT)", "type": "text" },
-            { "name": "subtitle", "label": "Subtítulo", "type": "longtext" },
-            { "name": "color", "label": "Cor (rgb ou hex)", "type": "text" },
-            { "name": "assetId", "label": "Asset ID", "type": "text" },
-            { "name": "status", "label": "Status", "type": "text" }
-        ]
-    },
-    "progressionZones": {
-        "table": "wiki_progression_zones",
-        "label": "Zonas de Pesca",
-        "pk": "id",
-        "titleField": "name",
-        "route": "/wiki/depths",
-        "fields": [
-            { "name": "id", "label": "ID", "type": "int" },
-            { "name": "name", "label": "Nome", "type": "text" },
-            { "name": "minPct", "label": "Início (%)", "type": "float" },
-            { "name": "maxPct", "label": "Fim (%)", "type": "float" },
-            { "name": "rankFloor", "label": "Rank mínimo", "type": "int" },
-            { "name": "rankCeil", "label": "Rank máximo", "type": "int" },
-            { "name": "enabled", "label": "Ativa", "type": "bool" }
-        ]
-    },
-    "activeFish": {
-        "table": "wiki_active_fish",
-        "label": "Peixes Ativos (Roblox)",
-        "pk": "id",
-        "titleField": "name",
-        "route": "/wiki/mutations",
-        "fields": [
-            { "name": "id", "label": "ID", "type": "int" },
-            { "name": "name", "label": "Nome", "type": "text" },
-            { "name": "key", "label": "Key", "type": "text" },
-            { "name": "rarity", "label": "Raridade", "type": "text" },
-            { "name": "weight", "label": "Peso de sorteio", "type": "float" },
-            { "name": "profile", "label": "Perfil de nado", "type": "text" },
-            { "name": "speed", "label": "Velocidade", "type": "float" },
-            { "name": "hz", "label": "Frequência (Hz)", "type": "float" },
-            { "name": "minSize", "label": "Tamanho mín.", "type": "float" },
-            { "name": "maxSize", "label": "Tamanho máx.", "type": "float" },
-            { "name": "rate", "label": "Taxa ($/s)", "type": "float" },
-            { "name": "sellBase", "label": "Venda base", "type": "float" },
-            { "name": "kg", "label": "Peso (kg)", "type": "float" },
-            { "name": "regions", "label": "Regiões (números separados por vírgula)", "type": "numlist" }
-        ]
-    },
-    "dumbbells": {
-        "table": "wiki_dumbbells",
-        "label": "Halteres",
-        "pk": "id",
-        "titleField": "name",
-        "route": "/wiki/dumbbells",
-        "fields": [
-            { "name": "id", "label": "ID / Nível", "type": "int" },
-            { "name": "name", "label": "Nome", "type": "text" },
-            { "name": "modelName", "label": "Nome do modelo", "type": "text" },
-            { "name": "priceExact", "label": "Preço exato", "type": "bignum" },
-            { "name": "xpPerRep", "label": "XP por repetição", "type": "bignum" }
-        ]
-    },
-    "projectStats": {
-        "table": "wiki_project_stats",
-        "label": "Estatísticas do Projeto",
-        "pk": "key",
-        "titleField": "label",
-        "route": "/home",
-        "fields": [
-            { "name": "key", "label": "Key", "type": "text" },
-            { "name": "label", "label": "Descrição", "type": "text" },
-            { "name": "value", "label": "Valor", "type": "text" }
-        ]
-    },
-    "documents": {
-        "table": "wiki_documents",
-        "label": "Documentos (Markdown)",
-        "pk": "key",
-        "titleField": "title",
-        "route": "/developers",
-        "fields": [
-            { "name": "key", "label": "Key", "type": "text" },
-            { "name": "title", "label": "Título", "type": "text" },
-            { "name": "content", "label": "Conteúdo (Markdown)", "type": "markdown" }
-        ]
-    }
+      },
+      {
+        "name": "showInMobile",
+        "label": "Mostrar na barra do celular",
+        "type": "bool"
+      },
+      {
+        "name": "content",
+        "label": "Conteúdo (Markdown, páginas personalizadas)",
+        "type": "markdown"
+      }
+    ]
+  },
+  "settings": {
+    "table": "wiki_site_settings",
+    "label": "Configurações do site",
+    "pk": "key",
+    "titleField": "label",
+    "route": "/home",
+    "fields": [
+      {
+        "name": "key",
+        "label": "Key",
+        "type": "text"
+      },
+      {
+        "name": "label",
+        "label": "Descrição",
+        "type": "text"
+      },
+      {
+        "name": "value",
+        "label": "Valor",
+        "type": "longtext",
+        "help": "Textos aceitam {live}, {planned}, {rods}, {mutations}... (contagens calculadas)."
+      }
+    ]
+  }
 }

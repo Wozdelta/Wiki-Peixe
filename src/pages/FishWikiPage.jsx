@@ -26,6 +26,9 @@ import { openDataEditor } from '../data/siteStore';
 import { RobloxAssetImg } from '../components/RobloxAssetImg';
 import { EditDataButton, ExportMdMenu } from '../components/DataActions';
 import { FastImg } from '../components/FastImg';
+import { FishSheet, fishSlug } from '../components/FishSheet';
+import { LoadError, SkeletonPage } from '../components/LoadingState';
+import { FISH_STATUS, areaInfo, fishStatusOf, fmtNum, fmtPct, statusCounts } from '../data/wikiMath';
 import {
     downloadMarkdown,
     fishAreaToMarkdown,
@@ -45,6 +48,28 @@ function withAreaMeta(area) {
         namePT: meta.namePT || area.namePT,
         subtitle: meta.subtitle ?? area.subtitle,
     };
+}
+
+/** Carrega uma imagem (URL ou data:) e devolve um WebP de no máximo 512 px. */
+function shrinkImageUrl(url, maxDim = 512) {
+    return new Promise((resolve, reject) => {
+        const img = new Image();
+        if (!url.startsWith('data:')) img.crossOrigin = 'anonymous';
+        img.onload = () => {
+            const k = Math.min(1, maxDim / Math.max(img.width, img.height));
+            const c = document.createElement('canvas');
+            c.width = Math.max(1, Math.round(img.width * k));
+            c.height = Math.max(1, Math.round(img.height * k));
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            try {
+                c.toBlob(b => (b ? resolve(b) : reject(new Error('falha ao converter'))), 'image/webp', 0.85);
+            } catch (err) {
+                reject(err);
+            }
+        };
+        img.onerror = () => reject(new Error('não carregou'));
+        img.src = url;
+    });
 }
 
 function cloneInitialCatalog() {
@@ -109,10 +134,13 @@ function WikiFishCard({
     large,
     onSelect,
     onOpenModal,
+    onOpenSheet,
     onDropFile,
     onHoverChange,
 }) {
     const [dragOver, setDragOver] = useState(false);
+    const status = FISH_STATUS[fishStatusOf(areaId, fish.nameEN)];
+    const longName = String(fish.nameEN || '').length > 13;
     const [imgError, setImgError] = useState(false);
     const hasCustom = Boolean(fish.customImg && fish.customImg.trim()) && !imgError;
 
@@ -126,7 +154,20 @@ function WikiFishCard({
 
     return (
         <article
-            onClick={() => onSelect(areaId, fish.slot)}
+            onClick={() => {
+                onSelect(areaId, fish.slot);
+                onOpenSheet?.(areaId, fish.slot);
+            }}
+            onKeyDown={e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onSelect(areaId, fish.slot);
+                    onOpenSheet?.(areaId, fish.slot);
+                }
+            }}
+            tabIndex={0}
+            role="button"
+            aria-label={`${fish.nameEN} — ${status.label}. Abrir ficha`}
             onDoubleClick={e => {
                 e.stopPropagation();
                 onSelect(areaId, fish.slot);
@@ -148,7 +189,7 @@ function WikiFishCard({
                     onDropFile(file, areaId, fish.slot);
                 }
             }}
-            title={`${fish.nameEN} (${fish.namePT}) • Clique para selecionar + Ctrl+V • Duplo clique para editar`}
+            title={`${fish.nameEN} (${fish.namePT}) • ${status.label} • Clique para abrir a ficha • Duplo clique para editar`}
             className={`group roblox-fish-card rounded-xl px-2.5 py-2.5 flex flex-col items-center justify-between relative cursor-pointer select-none ${
                 large ? 'min-h-[176px]' : 'min-h-[152px]'
             } ${isSelected ? 'roblox-fish-card-selected' : ''} ${dragOver ? 'drop-active' : ''}`}
@@ -173,9 +214,19 @@ function WikiFishCard({
 
             {/* Nome em inglês no topo igual ao print */}
             <div className="w-full text-center px-1">
-                <h3 className="font-roblox text-[12px] sm:text-[13px] font-bold text-white roblox-text-stroke-sm uppercase tracking-wide leading-tight truncate">
+                <h3
+                    className={`font-roblox font-bold text-white roblox-text-stroke-sm uppercase leading-[1.1] break-words [overflow-wrap:anywhere] ${
+                        longName ? 'text-[10.5px] sm:text-[11px] tracking-normal' : 'text-[12px] sm:text-[13px] tracking-wide'
+                    }`}
+                >
                     {fish.nameEN}
                 </h3>
+                <span
+                    className="inline-block mt-1 px-1.5 py-[1px] rounded-full text-[8.5px] font-bold border border-black/40 leading-tight"
+                    style={{ backgroundColor: status.color, color: '#0b1326' }}
+                >
+                    {status.label}
+                </span>
             </div>
 
             {/* Peixe centralizado */}
@@ -295,10 +346,17 @@ function TablePreviewBox({
 
 export function FishWikiPage({ initialFishSlug, onFishSlugClosed }) {
     const [catalogData, setCatalogData] = useState(loadInitialLocalCatalog);
+    // Até o banco responder, mostra cartões cinza (nada de nome/contagem antiga do cache local)
+    const [catalogReady, setCatalogReady] = useState(false);
+    const [catalogFailed, setCatalogFailed] = useState(false);
+    const [catalogShowStale, setCatalogShowStale] = useState(false);
+    const [catalogReloadKey, setCatalogReloadKey] = useState(0);
     const [search, setSearch] = useState('');
     const [areaFilter, setAreaFilter] = useState('all');
     const [rarityFilter, setRarityFilter] = useState('all');
     const [themeFilter, setThemeFilter] = useState('all');
+    const [statusFilter, setStatusFilter] = useState('all');
+    const [sheetTarget, setSheetTarget] = useState(null);
     const [viewMode, setViewMode] = useState('wiki'); // 'wiki' ou 'table'
     const [sidebarOpen, setSidebarOpen] = useState(false); // mobile drawer
     const [sidebarVisible, setSidebarVisible] = useState(true); // desktop toggle
@@ -335,7 +393,7 @@ export function FishWikiPage({ initialFishSlug, onFishSlugClosed }) {
                 const slug = f.nameEN.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
                 if (slug === targetSlug) {
                     setSelectedTarget({ areaId: String(area.id), slot: f.slot });
-                    setModalTarget({ areaId: String(area.id), slot: f.slot });
+                    setSheetTarget({ areaId: String(area.id), slot: f.slot });
                     handledSlugRef.current = initialFishSlug;
                     return;
                 }
@@ -343,12 +401,7 @@ export function FishWikiPage({ initialFishSlug, onFishSlugClosed }) {
         }
     }, [initialFishSlug, catalogData]);
 
-    // Ao fechar a janela do peixe aberto pela URL, volta a URL para /wiki/fish
-    useEffect(() => {
-        if (!modalTarget && initialFishSlug && handledSlugRef.current === initialFishSlug) {
-            onFishSlugClosed?.();
-        }
-    }, [modalTarget, initialFishSlug, onFishSlugClosed]);
+    // (o fechamento da ficha aberta pela URL é tratado em closeSheet)
 
     const showToast = useCallback((message, type = 'info') => {
         const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
@@ -442,7 +495,7 @@ export function FishWikiPage({ initialFishSlug, onFishSlugClosed }) {
                     try {
                         const ren = await api.renameBucketToEnglish();
                         if (ren.renamed > 0) {
-                            const refreshed = await api.fetchState();
+                            const refreshed = await api.fetchState(true);
                             if (refreshed.ok && refreshed.images) serverImages = refreshed.images;
                             showToast(`${ren.renamed} imagem(ns) renomeadas para inglês no bucket!`, 'success');
                         }
@@ -498,6 +551,7 @@ export function FishWikiPage({ initialFishSlug, onFishSlugClosed }) {
 
                 if (!cancelled) {
                     setCatalogData(nextCatalog);
+                    setCatalogFailed(false);
                     setSaveStatus({ text: 'Supabase Online', state: 'ok' });
                 }
             } catch {
@@ -507,14 +561,23 @@ export function FishWikiPage({ initialFishSlug, onFishSlugClosed }) {
                 }
             }
         }
-        init();
+        setCatalogReady(false);
+        init().finally(() => {
+            if (cancelled) return;
+            setCatalogReady(true);
+            // Qualquer caminho que não terminou em "Supabase Online" conta como falha
+            setSaveStatus(prev => {
+                if (prev.state !== 'ok') setCatalogFailed(true);
+                return prev;
+            });
+        });
         return () => {
             cancelled = true;
         };
         // Carrega só uma vez: getFishInfo muda a cada setCatalogData e, como dependência,
         // faria esta busca rodar em loop. Aqui ele sempre recebe o catálogo explicitamente.
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [showToast]);
+    }, [showToast, catalogReloadKey]);
 
     const handleSelectFish = useCallback((areaId, slot) => {
         setSelectedTarget({ areaId: String(areaId), slot });
@@ -601,7 +664,7 @@ export function FishWikiPage({ initialFishSlug, onFishSlugClosed }) {
                 if (nameEnChanged && backendOnline) {
                     try {
                         await api.renameBucketToEnglish();
-                        const refreshed = await api.fetchState();
+                        const refreshed = await api.fetchState(true);
                         if (refreshed.ok && refreshed.images?.[`${areaId}:${slot}`]?.url) {
                             updateFishInState(areaId, slot, f => ({
                                 ...f,
@@ -741,7 +804,8 @@ export function FishWikiPage({ initialFishSlug, onFishSlugClosed }) {
                         }
                     }
 
-                    const maxDim = online ? 1024 : 512;
+                    // 512 px cobre o maior tamanho exibido no site (480 px na ficha) e WebP pesa ~85% menos que PNG
+                    const maxDim = 512;
                     let w = img.width;
                     let h = img.height;
                     if (w > maxDim || h > maxDim) {
@@ -787,9 +851,9 @@ export function FishWikiPage({ initialFishSlug, onFishSlugClosed }) {
                                 showToast(`Erro ao salvar no Supabase: ${err.message}`, 'warning');
                                 setSaveStatus({ text: `Erro: ${err.message}`, state: 'warn' });
                             }
-                        }, 'image/png');
+                        }, 'image/webp', 0.85);
                     } else {
-                        const dataUrl = off.toDataURL('image/png');
+                        const dataUrl = off.toDataURL('image/webp', 0.85);
                         updateFishInState(areaId, slot, f => ({ ...f, customImg: dataUrl }));
                         setSaveStatus({ text: 'Modo Offline', state: 'warn' });
                         showToast(`Imagem aplicada em ${found.fish.nameEN} (modo offline).`, 'warning');
@@ -824,7 +888,12 @@ export function FishWikiPage({ initialFishSlug, onFishSlugClosed }) {
             if (backendOnline) {
                 setSaveStatus({ text: 'Salvando URL...', state: 'saving' });
                 try {
-                    const saved = await api.saveImageUrl(url, areaId, slot, found.fish.namePT, found.fish.nameEN);
+                    // Reduz no navegador (WebP 512 px) antes de enviar; se o site da imagem bloquear (CORS),
+                    // manda a URL e o servidor baixa como antes.
+                    const blob = await shrinkImageUrl(url).catch(() => null);
+                    const saved = blob
+                        ? await api.saveImageBlob(blob, areaId, slot, found.fish.namePT, found.fish.nameEN)
+                        : await api.saveImageUrl(url, areaId, slot, found.fish.namePT, found.fish.nameEN);
                     updateFishInState(areaId, slot, f => ({ ...f, customImg: saved.url }));
                     setSaveStatus({ text: 'Supabase Online', state: 'ok' });
                     showToast(`Salvo no bucket como ${saved.storagePath || found.fish.nameEN}!`, 'success');
@@ -927,7 +996,7 @@ export function FishWikiPage({ initialFishSlug, onFishSlugClosed }) {
         setSaveStatus({ text: 'Renomeando...', state: 'saving' });
         try {
             const res = await api.renameBucketToEnglish();
-            const refreshed = await api.fetchState();
+            const refreshed = await api.fetchState(true);
             if (refreshed.ok && refreshed.images) {
                 setCatalogData(prev =>
                     prev.map(area => ({
@@ -1068,6 +1137,7 @@ export function FishWikiPage({ initialFishSlug, onFishSlugClosed }) {
                 const matchingFish = area.fish.filter(fish => {
                     if (rarityFilter !== 'all' && fish.rarity !== rarityFilter) return false;
                     if (themeFilter !== 'all' && fish.theme !== themeFilter) return false;
+                    if (statusFilter !== 'all' && fishStatusOf(area.id, fish.nameEN) !== statusFilter) return false;
                     if (q) {
                         const hay = `${area.namePT} ${area.nameEN} ${fish.slot} ${fish.namePT} ${fish.nameEN} ${RARITY_EN[fish.rarity] || ''} ${fish.rarity} ${fish.theme} ${fish.desc}`.toLowerCase();
                         if (!hay.includes(q)) return false;
@@ -1077,7 +1147,34 @@ export function FishWikiPage({ initialFishSlug, onFishSlugClosed }) {
                 return { ...area, matchingFish };
             })
             .filter(area => area.matchingFish.length > 0);
-    }, [areaFilter, displayCatalog, rarityFilter, search, themeFilter]);
+    }, [areaFilter, displayCatalog, rarityFilter, search, statusFilter, themeFilter]);
+
+    const liveStats = useMemo(() => statusCounts(catalogData), [catalogData]);
+
+    // Ordem de navegação da ficha (anterior/próximo) = peixes visíveis na tela
+    const sheetOrder = useMemo(
+        () => filteredAreas.flatMap(a => a.matchingFish.map(f => ({ areaId: String(a.id), slot: f.slot }))),
+        [filteredAreas]
+    );
+    const sheetIndex = sheetTarget ? sheetOrder.findIndex(t => t.areaId === sheetTarget.areaId && t.slot === sheetTarget.slot) : -1;
+    const sheetInfo = sheetTarget ? getFishInfo(sheetTarget.areaId, sheetTarget.slot) : null;
+    const openSheet = useCallback((areaId, slot) => {
+        const info = getFishInfo(String(areaId), slot);
+        setSheetTarget({ areaId: String(areaId), slot });
+        if (info?.fish) window.history.replaceState({}, '', `/wiki/fish/${fishSlug(info.fish.nameEN)}`);
+    }, [getFishInfo]);
+    const closeSheet = useCallback(() => {
+        setSheetTarget(null);
+        if (initialFishSlug) onFishSlugClosed?.();
+        else window.history.replaceState({}, '', '/wiki/fish');
+    }, [initialFishSlug, onFishSlugClosed]);
+    const stepSheet = useCallback(
+        delta => {
+            const next = sheetOrder[sheetIndex + delta];
+            if (next) openSheet(next.areaId, next.slot);
+        },
+        [openSheet, sheetIndex, sheetOrder]
+    );
 
     const stats = useMemo(() => {
         let total = 0;
@@ -1128,7 +1225,15 @@ export function FishWikiPage({ initialFishSlug, onFishSlugClosed }) {
         warn: { dot: 'bg-amber-400', text: 'text-amber-300' },
     }[saveStatus.state] || { dot: 'bg-amber-400', text: 'text-amber-300' };
 
-    const hasFilters = Boolean(search || areaFilter !== 'all' || rarityFilter !== 'all' || themeFilter !== 'all');
+    const hasFilters = Boolean(search || areaFilter !== 'all' || rarityFilter !== 'all' || themeFilter !== 'all' || statusFilter !== 'all');
+
+    const statusFilterOptions = useMemo(
+        () => [
+            { value: 'all', label: `Todas as situações (${liveStats.total})` },
+            ...Object.values(FISH_STATUS).map(s => ({ value: s.key, label: `${s.label} (${liveStats[s.key]})`, dotColor: s.color })),
+        ],
+        [liveStats]
+    );
 
     const areaFilterOptions = useMemo(
         () => [
@@ -1179,7 +1284,22 @@ export function FishWikiPage({ initialFishSlug, onFishSlugClosed }) {
         setAreaFilter('all');
         setRarityFilter('all');
         setThemeFilter('all');
+        setStatusFilter('all');
     };
+
+    if (!catalogReady && !catalogShowStale) return <SkeletonPage cards={12} />;
+    if (catalogFailed && !catalogShowStale) {
+        return (
+            <LoadError
+                message={`Não consegui buscar o catálogo de peixes no banco (${saveStatus.text}).`}
+                onRetry={() => {
+                    setCatalogFailed(false);
+                    setCatalogReloadKey(k => k + 1);
+                }}
+                onShowAnyway={() => setCatalogShowStale(true)}
+            />
+        );
+    }
 
     return (
         <div className="min-h-screen text-slate-200">
@@ -1441,7 +1561,7 @@ export function FishWikiPage({ initialFishSlug, onFishSlugClosed }) {
                     <nav className="space-y-1">
                         {displayCatalog.map(area => {
                             const count = visibleMap.get(area.id) || 0;
-                            const areaCustom = area.fish.filter(f => f.customImg && f.customImg.trim() !== '').length;
+                            const info = areaInfo(area.id, catalogData);
                             const theme = AREA_THEMES[(area.id - 1) % AREA_THEMES.length];
                             return (
                                 <button
@@ -1476,8 +1596,12 @@ export function FishWikiPage({ initialFishSlug, onFishSlugClosed }) {
                                             </p>
                                         </div>
                                     </div>
-                                    <span className="text-[10px] font-mono text-slate-400 shrink-0">
-                                        {areaCustom}/{area.fish.length}
+                                    <span
+                                        className="text-[10px] font-mono shrink-0"
+                                        style={{ color: info.liveCount ? info.status.color : '#64748b' }}
+                                        title={`${info.liveCount} de ${info.total} peixes no jogo — ${info.status.label}`}
+                                    >
+                                        {info.liveCount}/{info.total}
                                     </span>
                                 </button>
                             );
@@ -1510,24 +1634,34 @@ export function FishWikiPage({ initialFishSlug, onFishSlugClosed }) {
 
                             {/* Cards de Resumo & Progresso */}
                             <div className="w-full lg:w-80 shrink-0 bg-slate-950/60 border border-white/[0.08] rounded-2xl p-4 space-y-3 shadow-inner">
-                                <div className="flex items-center justify-between">
-                                    <span className="text-xs font-semibold text-slate-400">Progresso da Coleção</span>
-                                    <span className="font-roblox text-lg font-bold text-amber-400">{stats.pct}%</span>
+                                <div className="space-y-1">
+                                    <div className="flex items-center justify-between text-xs">
+                                        <span className="font-semibold text-slate-300">No jogo</span>
+                                        <span className="font-mono font-bold text-emerald-300">
+                                            {liveStats.live}/{liveStats.total} ({fmtPct(liveStats.total ? liveStats.live / liveStats.total : 0, 3)})
+                                        </span>
+                                    </div>
+                                    <div className="w-full h-2.5 rounded-full bg-slate-900/90 border border-white/[0.08] overflow-hidden flex" aria-hidden="true">
+                                        <div className="h-full bg-emerald-400" style={{ width: `${liveStats.total ? (liveStats.live / liveStats.total) * 100 : 0}%` }} />
+                                        <div className="h-full bg-amber-400/80" style={{ width: `${liveStats.total ? (liveStats.prep / liveStats.total) * 100 : 0}%` }} />
+                                    </div>
+                                    <p className="text-[10px] text-slate-500">
+                                        {liveStats.live} no jogo + {liveStats.prep} em preparação + {liveStats.planned} planejados
+                                    </p>
                                 </div>
-                                <div className="w-full h-2.5 rounded-full bg-slate-900/90 border border-white/[0.08] overflow-hidden">
-                                    <div
-                                        className="h-full rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-300 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                                        style={{ width: `${stats.pct}%` }}
-                                    />
+                                <div className="space-y-1">
+                                    <div className="flex items-center justify-between text-xs">
+                                        <span className="font-semibold text-slate-300">Fotos</span>
+                                        <span className="font-mono font-bold text-amber-300">
+                                            {stats.custom}/{stats.total}
+                                        </span>
+                                    </div>
+                                    <div className="w-full h-2 rounded-full bg-slate-900/90 border border-white/[0.08] overflow-hidden" aria-hidden="true">
+                                        <div className="h-full rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-300" style={{ width: `${stats.pct}%` }} />
+                                    </div>
                                 </div>
-                                <div className="flex items-center justify-between text-[11px] text-slate-400 pt-0.5">
-                                    <span>
-                                        <strong className="text-white font-mono">{stats.custom}</strong> de{' '}
-                                        <strong className="text-white font-mono">{stats.total}</strong> catalogados
-                                    </span>
-                                    <span>
-                                        Exibindo <strong className="text-sky-300 font-mono">{stats.visible}</strong>
-                                    </span>
+                                <div className="text-[11px] text-slate-400 text-right">
+                                    Exibindo <strong className="text-sky-300 font-mono">{fmtNum(stats.visible)}</strong>
                                 </div>
                             </div>
                         </div>
@@ -1548,6 +1682,14 @@ export function FishWikiPage({ initialFishSlug, onFishSlugClosed }) {
                                     onChange={setAreaFilter}
                                     options={areaFilterOptions}
                                     className="min-w-[185px]"
+                                    buttonClassName="rounded-xl px-3.5 py-2 text-xs font-medium"
+                                />
+
+                                <LiquidSelect
+                                    value={statusFilter}
+                                    onChange={setStatusFilter}
+                                    options={statusFilterOptions}
+                                    className="min-w-[190px]"
                                     buttonClassName="rounded-xl px-3.5 py-2 text-xs font-medium"
                                 />
 
@@ -1640,12 +1782,10 @@ export function FishWikiPage({ initialFishSlug, onFishSlugClosed }) {
                     ) : viewMode === 'wiki' ? (
                         filteredAreas.map(area => {
                             const areaTheme = AREA_THEMES[(area.id - 1) % AREA_THEMES.length];
-                            const areaCustomCount = area.fish.filter(
-                                f => f.customImg && f.customImg.trim() !== ''
-                            ).length;
-                            const areaPct =
-                                area.fish.length > 0 ? Math.round((areaCustomCount / area.fish.length) * 100) : 0;
-                            const areaDone = areaCustomCount === area.fish.length && area.fish.length > 0;
+                            const aInfo = areaInfo(area.id, catalogData);
+                            const areaCustomCount = aInfo.liveCount;
+                            const areaPct = aInfo.total > 0 ? Math.round((aInfo.liveCount / aInfo.total) * 100) : 0;
+                            const areaDone = aInfo.total > 0 && aInfo.liveCount === aInfo.total;
 
                             return (
                                 <section
@@ -1706,6 +1846,7 @@ export function FishWikiPage({ initialFishSlug, onFishSlugClosed }) {
                                                         isSelected={isSelected(area.id, fish.slot)}
                                                         onSelect={handleSelectFish}
                                                         onOpenModal={handleOpenModal}
+                                                        onOpenSheet={openSheet}
                                                         onDropFile={processImageFileForSlot}
                                                         onHoverChange={handleHoverChange}
                                                     />
@@ -1719,7 +1860,7 @@ export function FishWikiPage({ initialFishSlug, onFishSlugClosed }) {
                                                         style={{ width: `${areaPct}%` }}
                                                     />
                                                     <span className="relative z-10 font-roblox text-xs font-bold text-white roblox-text-stroke-sm">
-                                                        {areaCustomCount}/{area.fish.length}
+                                                        {areaCustomCount}/{area.fish.length} no jogo • {aInfo.status.label.replace(/ \(.*\)$/, '')}
                                                     </span>
                                                 </div>
                                                 <TrophyIcon active={areaDone} />
@@ -1922,6 +2063,23 @@ export function FishWikiPage({ initialFishSlug, onFishSlugClosed }) {
                     )}
                 </main>
             </div>
+
+            {sheetInfo && (
+                <FishSheet
+                    area={sheetInfo.area}
+                    fish={sheetInfo.fish}
+                    index={Math.max(0, sheetIndex)}
+                    total={sheetOrder.length}
+                    onClose={closeSheet}
+                    onPrev={sheetIndex > 0 ? () => stepSheet(-1) : null}
+                    onNext={sheetIndex >= 0 && sheetIndex < sheetOrder.length - 1 ? () => stepSheet(1) : null}
+                    onEdit={() => {
+                        const t = sheetTarget;
+                        setSheetTarget(null);
+                        setModalTarget(t);
+                    }}
+                />
+            )}
 
             <PhotoModal
                 targetInfo={modalFishInfo}

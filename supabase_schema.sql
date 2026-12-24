@@ -140,12 +140,13 @@ CREATE POLICY "Remover fish-images"
     ON storage.objects FOR DELETE
     USING (bucket_id = 'fish-images');
 
+-- <gerado:tabelas-wiki>
 -- ============================================================================
 -- 7. DADOS EDITÁVEIS DO SITE (Wiki Pesca RNG)
--- Todas as informações das páginas (varas, iscas, mutações, tamanhos, raridades,
--- áreas do index, zonas de pesca, peixes ativos, halteres, estatísticas e a
--- documentação técnica) ficam nestas tabelas e são editadas pelo botão "Editar dados".
--- Definição dos campos: shared/siteSchema.json
+-- Todas as informações das páginas ficam nestas tabelas e são editadas pelo botão "Editar".
+-- Inclui "Páginas e menu" (wiki_pages: abas novas, ordem, ícone, onde aparecem) e
+-- "Configurações do site" (wiki_site_settings: nome, textos do Início, rodapé, título da aba).
+-- Gerado por scripts/gen-schema.mjs a partir de shared/siteSchema.json. Não edite à mão.
 -- ============================================================================
 
 -- Varas (rods)
@@ -189,6 +190,7 @@ CREATE TABLE IF NOT EXISTS public.wiki_baits (
     id INTEGER PRIMARY KEY,
     key TEXT NOT NULL DEFAULT '',
     label TEXT NOT NULL DEFAULT '',
+    name_pt TEXT NOT NULL DEFAULT '',
     rarity TEXT NOT NULL DEFAULT '',
     weight DOUBLE PRECISION NOT NULL DEFAULT 0,
     depth DOUBLE PRECISION NOT NULL DEFAULT 0,
@@ -199,6 +201,7 @@ CREATE TABLE IF NOT EXISTS public.wiki_baits (
 );
 ALTER TABLE public.wiki_baits ADD COLUMN IF NOT EXISTS key TEXT NOT NULL DEFAULT '';
 ALTER TABLE public.wiki_baits ADD COLUMN IF NOT EXISTS label TEXT NOT NULL DEFAULT '';
+ALTER TABLE public.wiki_baits ADD COLUMN IF NOT EXISTS name_pt TEXT NOT NULL DEFAULT '';
 ALTER TABLE public.wiki_baits ADD COLUMN IF NOT EXISTS rarity TEXT NOT NULL DEFAULT '';
 ALTER TABLE public.wiki_baits ADD COLUMN IF NOT EXISTS weight DOUBLE PRECISION NOT NULL DEFAULT 0;
 ALTER TABLE public.wiki_baits ADD COLUMN IF NOT EXISTS depth DOUBLE PRECISION NOT NULL DEFAULT 0;
@@ -451,6 +454,63 @@ DROP POLICY IF EXISTS "Leitura pública wiki_documents" ON public.wiki_documents
 CREATE POLICY "Leitura pública wiki_documents" ON public.wiki_documents FOR SELECT USING (true);
 DROP POLICY IF EXISTS "Escrita wiki_documents" ON public.wiki_documents;
 CREATE POLICY "Escrita wiki_documents" ON public.wiki_documents FOR ALL USING (true) WITH CHECK (true);
+
+-- Páginas e menu (pages)
+CREATE TABLE IF NOT EXISTS public.wiki_pages (
+    key TEXT PRIMARY KEY,
+    kind TEXT NOT NULL DEFAULT '',
+    route TEXT NOT NULL DEFAULT '',
+    label TEXT NOT NULL DEFAULT '',
+    menu_label TEXT NOT NULL DEFAULT '',
+    title TEXT NOT NULL DEFAULT '',
+    description TEXT NOT NULL DEFAULT '',
+    icon TEXT NOT NULL DEFAULT '',
+    nav_group TEXT NOT NULL DEFAULT '',
+    show_in_mobile BOOLEAN NOT NULL DEFAULT false,
+    content TEXT NOT NULL DEFAULT '',
+    sort_order INTEGER NOT NULL DEFAULT 0,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+ALTER TABLE public.wiki_pages ADD COLUMN IF NOT EXISTS kind TEXT NOT NULL DEFAULT '';
+ALTER TABLE public.wiki_pages ADD COLUMN IF NOT EXISTS route TEXT NOT NULL DEFAULT '';
+ALTER TABLE public.wiki_pages ADD COLUMN IF NOT EXISTS label TEXT NOT NULL DEFAULT '';
+ALTER TABLE public.wiki_pages ADD COLUMN IF NOT EXISTS menu_label TEXT NOT NULL DEFAULT '';
+ALTER TABLE public.wiki_pages ADD COLUMN IF NOT EXISTS title TEXT NOT NULL DEFAULT '';
+ALTER TABLE public.wiki_pages ADD COLUMN IF NOT EXISTS description TEXT NOT NULL DEFAULT '';
+ALTER TABLE public.wiki_pages ADD COLUMN IF NOT EXISTS icon TEXT NOT NULL DEFAULT '';
+ALTER TABLE public.wiki_pages ADD COLUMN IF NOT EXISTS nav_group TEXT NOT NULL DEFAULT '';
+ALTER TABLE public.wiki_pages ADD COLUMN IF NOT EXISTS show_in_mobile BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE public.wiki_pages ADD COLUMN IF NOT EXISTS content TEXT NOT NULL DEFAULT '';
+ALTER TABLE public.wiki_pages ADD COLUMN IF NOT EXISTS sort_order INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE public.wiki_pages ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW();
+CREATE INDEX IF NOT EXISTS idx_wiki_pages_sort ON public.wiki_pages (sort_order);
+GRANT ALL ON TABLE public.wiki_pages TO anon, authenticated, service_role;
+ALTER TABLE public.wiki_pages ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Leitura pública wiki_pages" ON public.wiki_pages;
+CREATE POLICY "Leitura pública wiki_pages" ON public.wiki_pages FOR SELECT USING (true);
+DROP POLICY IF EXISTS "Escrita wiki_pages" ON public.wiki_pages;
+CREATE POLICY "Escrita wiki_pages" ON public.wiki_pages FOR ALL USING (true) WITH CHECK (true);
+
+-- Configurações do site (settings)
+CREATE TABLE IF NOT EXISTS public.wiki_site_settings (
+    key TEXT PRIMARY KEY,
+    label TEXT NOT NULL DEFAULT '',
+    value TEXT NOT NULL DEFAULT '',
+    sort_order INTEGER NOT NULL DEFAULT 0,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+ALTER TABLE public.wiki_site_settings ADD COLUMN IF NOT EXISTS label TEXT NOT NULL DEFAULT '';
+ALTER TABLE public.wiki_site_settings ADD COLUMN IF NOT EXISTS value TEXT NOT NULL DEFAULT '';
+ALTER TABLE public.wiki_site_settings ADD COLUMN IF NOT EXISTS sort_order INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE public.wiki_site_settings ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW();
+CREATE INDEX IF NOT EXISTS idx_wiki_site_settings_sort ON public.wiki_site_settings (sort_order);
+GRANT ALL ON TABLE public.wiki_site_settings TO anon, authenticated, service_role;
+ALTER TABLE public.wiki_site_settings ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Leitura pública wiki_site_settings" ON public.wiki_site_settings;
+CREATE POLICY "Leitura pública wiki_site_settings" ON public.wiki_site_settings FOR SELECT USING (true);
+DROP POLICY IF EXISTS "Escrita wiki_site_settings" ON public.wiki_site_settings;
+CREATE POLICY "Escrita wiki_site_settings" ON public.wiki_site_settings FOR ALL USING (true) WITH CHECK (true);
+-- </gerado:tabelas-wiki>
 
 -- ============================================================================
 -- 8. DADOS INICIAIS — todas as informações que já existem no site
@@ -1484,6 +1544,38 @@ Soma total de pesos das 15 mutações ativas: `25000 + 12000 + 6500 + 3500 + 180
 | Profundidades (Index) | 22 | 22 | 8 zonas de `Progression.Zones` ainda desativadas | 100% |
 $md$, 0)
 ON CONFLICT (key) DO NOTHING;
+
+-- <gerado:paginas-config>
+-- ============================================================================
+-- 9. PÁGINAS (ABAS) E CONFIGURAÇÕES DO SITE — valores iniciais
+-- Só insere o que ainda não existe: as suas edições no site não são sobrescritas.
+-- Para criar uma aba nova: Editar > Páginas e menu > "Nova linha" com tipo "Página personalizada".
+-- ============================================================================
+INSERT INTO public.wiki_pages (key, kind, route, label, menu_label, title, description, icon, nav_group, show_in_mobile, content, sort_order) VALUES
+    ('fish', 'builtin', '/wiki/fish', 'Peixes', 'Peixes ({live} no jogo / {planned})', 'Peixes', 'Catálogo dos {planned} peixes da Wiki: {live} no jogo, {prep} em preparação e {plannedOnly} planejados.', 'Fish', 'main', true, '', 0),
+    ('home', 'builtin', '/home', 'Início', 'Início', 'Início', 'Wiki do Pesca RNG: peixes, mutações, varas, iscas e calculadoras com os números do jogo.', 'Home', 'main', true, '', 1),
+    ('mutations', 'builtin', '/wiki/mutations', 'Mutações', 'Mutações ({mutations})', 'Mutações', 'Chance real de cada uma das {mutations} mutações por vara, tamanhos e raridades.', 'Sparkles', 'menu', true, '', 2),
+    ('rods', 'builtin', '/wiki/rods', 'Varas', 'Varas ({rods})', 'Varas', '{rods} varas com preço, chance mostrada e chance real de mutação.', 'Anchor', 'menu', true, '', 3),
+    ('baits', 'builtin', '/wiki/baits', 'Iscas', 'Iscas ({baits})', 'Iscas', '{baits} iscas: peso, preço e até que zona cada uma desce.', 'Compass', 'menu', true, '', 4),
+    ('dumbbells', 'builtin', '/wiki/dumbbells', 'Halteres', 'Halteres ({dumbbells})', 'Halteres', 'Os {dumbbells} halteres com preço exato, XP por repetição e treino.', 'Dumbbell', 'menu', true, '', 5),
+    ('rarities', 'builtin', '/wiki/rarities', 'Raridades', 'Raridades ({rarities})', 'Raridades', 'As {rarities} raridades e o multiplicador de renda de cada uma.', 'Gem', 'menu', false, '', 6),
+    ('depths', 'builtin', '/wiki/depths', 'Profundidades', 'Profundidades ({areas})', 'Profundidades', '{areas} áreas do Index e {zones} zonas de pesca ({activeZones} ativas e {inactiveZones} desativadas).', 'Layers', 'main', true, '', 7),
+    ('calculators', 'builtin', '/wiki/calculators', 'Calculadoras', 'Calculadoras', 'Calculadoras', 'Calcule alcance, profundidade e sorte, e compare varas lado a lado.', 'Calculator', 'main', true, '', 8),
+    ('developers', 'builtin', '/developers', 'Docs Técnicos', 'Docs Técnicos', 'Docs Técnicos', 'Documentação técnica do Pesca RNG: arquitetura, scripts, Remotes e DataStore.', 'Terminal', 'main', true, '', 9)
+ON CONFLICT (key) DO NOTHING;
+
+INSERT INTO public.wiki_site_settings (key, label, value, sort_order) VALUES
+    ('siteName', 'Nome do site (topo)', 'Pesca RNG', 0),
+    ('siteBadge', 'Selo ao lado do nome', 'WIKI', 1),
+    ('titleSuffix', 'Sufixo do título da aba', 'Pesca RNG Wiki', 2),
+    ('defaultDescription', 'Descrição padrão (SEO)', 'Wiki do Pesca RNG com os números reais do jogo.', 3),
+    ('menuLabel', 'Nome do menu de páginas', 'Enciclopédia', 4),
+    ('homeBadge', 'Início: selo do topo', 'OFFICIAL GAME WIKI & TECHNICAL DOCS', 5),
+    ('homeTitle', 'Início: título', 'Explore as profundezas do oceano.', 6),
+    ('homeText', 'Início: texto', 'Enciclopédia oficial e documentação técnica completa de Pesca RNG: {live} espécies no jogo, {mutations} mutações e {rods} varas. Todos os números, fórmulas e catálogos são verificados diretamente no código-fonte do jogo.', 7),
+    ('footerText', 'Rodapé', 'Pesca RNG Wiki • os dados vêm do jogo e são atualizados pela equipe.', 8)
+ON CONFLICT (key) DO NOTHING;
+-- </gerado:paginas-config>
 
 -- Recarrega o cache de schema do PostgREST (as novas tabelas aparecem na API na hora)
 NOTIFY pgrst, 'reload schema';

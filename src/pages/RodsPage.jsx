@@ -5,10 +5,16 @@ import { LiquidSelect } from '../LiquidSelect';
 import { RobloxAssetImg } from '../components/RobloxAssetImg';
 import { EditDataButton, ExportMdMenu } from '../components/DataActions';
 import { datasetToMarkdown, rowToMarkdown, slugify } from '../utils/exportMarkdown';
-
+import { fmtNum, fmtPct, rodRealChance } from '../data/wikiMath';
 
 function calcTotalMutationChance(mutPct) {
-    return Math.min(1, Math.max(0, 0.05 + (mutPct - 0.5) / 100)) * 100;
+    return rodRealChance({ mutPct }) * 100;
+}
+
+/** "1 mutante a cada X peixes" (Bamboo 20, Leviathan cerca de 3,4). */
+export function mutantEvery(rod) {
+    const p = rodRealChance(rod);
+    return p > 0 ? fmtNum(1 / p, 1) : '—';
 }
 
 export function RodsPage({ selectedKey, favorites, onToggleFavorite, onNavigate }) {
@@ -19,8 +25,8 @@ export function RodsPage({ selectedKey, favorites, onToggleFavorite, onNavigate 
     const rarityOptions = useMemo(() => {
         const uniq = Array.from(new Set(RODS_DATA.map(r => r.rarity)));
         return [
-            { value: 'all', label: `Todas as Raridades (${uniq.length})` },
-            ...uniq.map(r => ({ value: r, label: r, dotColor: RARITY_COLOR_MAP[r] || '#cbd5e1' })),
+            { value: 'all', label: `Todas as raridades (${uniq.length})` },
+            ...uniq.map(r => ({ value: r, label: r === 'Event' ? 'Event (vara de evento)' : r, dotColor: RARITY_COLOR_MAP[r] || '#cbd5e1' })),
         ];
     }, []);
 
@@ -139,11 +145,12 @@ export function RodsPage({ selectedKey, favorites, onToggleFavorite, onNavigate 
                             </div>
                             <div className="bg-slate-950/60 border border-white/10 rounded-2xl p-3">
                                 <div className="text-[11px] text-slate-400">Chance Mutação (Catálogo)</div>
-                                <div className="text-base font-bold text-sky-300 mt-0.5">{detailRod.mutPct}%</div>
+                                <div className="text-base font-bold text-sky-300 mt-0.5">{fmtPct(detailRod.mutPct / 100)}</div>
                             </div>
                             <div className="bg-slate-950/60 border border-white/10 rounded-2xl p-3">
-                                <div className="text-[11px] text-slate-400">Chance Real (`Chances.mutation`)</div>
-                                <div className="text-base font-bold text-amber-300 mt-0.5">{realChance.toFixed(2)}%</div>
+                                <div className="text-[11px] text-slate-400">Chance real de mutar</div>
+                                <div className="text-base font-bold text-amber-300 mt-0.5">{fmtPct(realChance / 100)}</div>
+                                <div className="text-[11px] text-slate-400">1 mutante a cada {mutantEvery(detailRod)} peixes</div>
                             </div>
                             <div className="bg-slate-950/60 border border-white/10 rounded-2xl p-3">
                                 <div className="text-[11px] text-slate-400">Moeda / Obtenção</div>
@@ -205,7 +212,8 @@ export function RodsPage({ selectedKey, favorites, onToggleFavorite, onNavigate 
                         </h1>
                         <p className="text-xs sm:text-sm text-slate-400 mt-1">
                             Fonte: <code className="text-sky-300 font-mono">ReplicatedStorage.Shared.RodCatalog</code> e{' '}
-                            <code className="text-sky-300 font-mono">EquipmentArtwork.Rods</code>.
+                            <code className="text-sky-300 font-mono">EquipmentArtwork.Rods</code>. A loja mostra a chance da vara; a chance
+                            real de mutar é 5% + (chance da vara − 0,5%). <strong className="text-slate-300">Event</strong> é a raridade das varas de evento.
                         </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
@@ -299,10 +307,11 @@ export function RodsPage({ selectedKey, favorites, onToggleFavorite, onNavigate 
                             <div className="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-white/10">
                                 <span className="flex items-center gap-1 text-sky-300">
                                     <Sparkles className="w-3.5 h-3.5" />
-                                    {rod.mutPct}% Mutação
+                                    mostra {fmtPct(rod.mutPct / 100)}
                                 </span>
-                                <span className="font-mono">{calcTotalMutationChance(rod.mutPct).toFixed(2)}% real</span>
+                                <span className="font-mono text-amber-200">real {fmtPct(rodRealChance(rod))}</span>
                             </div>
+                            <div className="text-[11px] text-slate-400 -mt-1">1 mutante a cada {mutantEvery(rod)} peixes</div>
                         </button>
                     );
                 })}

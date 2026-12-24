@@ -73,7 +73,7 @@ function renderInline(text) {
     });
 }
 
-function MarkdownSection({ body }) {
+export function MarkdownSection({ body }) {
     const blocks = useMemo(() => {
         const lines = body.split(/\r?\n/);
         const out = [];

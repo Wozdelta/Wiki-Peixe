@@ -135,6 +135,9 @@ async function uploadToStorage(config, storagePath, buffer, mimeType) {
         headers: supabaseHeaders(config.key, {
             'Content-Type': mimeType || 'image/png',
             'x-upsert': 'true',
+            // A URL pública leva ?v=<data>: cada troca de foto gera um link novo, então dá para
+            // guardar em cache por 1 ano (sem isso o Netlify baixa o original do Supabase a cada visita).
+            'cache-control': 'max-age=31536000',
         }),
         body: buffer,
     });
@@ -309,8 +312,17 @@ async function saveBufferToBucketAndTable(config, areaId, slot, fishName, fishNa
 
 const app = express();
 app.use(cors());
+// Leituras públicas (/api/state e /api/site-data) ficam no cache do CDN do Netlify:
+// o Supabase é consultado no máximo 1 vez por minuto, não a cada visitante.
+// O navegador sempre revalida (max-age=0). Quem acabou de salvar busca com ?fresh=<hora>, fora do cache.
+const CDN_CACHED_GETS = new Set(['/api/state', '/api/site-data']);
 app.use((req, res, next) => {
-    res.setHeader('Cache-Control', 'no-store');
+    if (req.method === 'GET' && CDN_CACHED_GETS.has(req.path) && !('fresh' in req.query)) {
+        res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+        res.setHeader('Netlify-CDN-Cache-Control', 'public, durable, s-maxage=60, stale-while-revalidate=86400');
+    } else {
+        res.setHeader('Cache-Control', 'no-store');
+    }
     next();
 });
 app.use(express.json({ limit: '10mb' }));
@@ -861,17 +873,43 @@ app.post('/api/site-data/:dataset', async (req, res) => {
         for (const key of deletedKeys) {
             await supabaseRest(config, `${def.table}?${pkFilter(def, key)}`, { method: 'DELETE' });
         }
+        const skippedColumns = [];
         if (rows.length) {
-            await supabaseRest(config, `${def.table}?on_conflict=${fieldColumn(pkField)}`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    Prefer: 'resolution=merge-duplicates,return=minimal',
-                },
-                body: JSON.stringify(rows.map((r, i) => siteRowToDb(def, r, i))),
-            });
+            let payload = rows.map((r, i) => siteRowToDb(def, r, i));
+            // Banco ainda sem uma coluna nova do schema (o SQL atualizado não foi rodado):
+            // salva o resto e avisa, em vez de falhar o salvamento inteiro.
+            for (let attempt = 0; attempt < 8; attempt++) {
+                try {
+                    await supabaseRest(config, `${def.table}?on_conflict=${fieldColumn(pkField)}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            Prefer: 'resolution=merge-duplicates,return=minimal',
+                        },
+                        body: JSON.stringify(payload),
+                    });
+                    break;
+                } catch (err) {
+                    const m = err.code === 'PGRST204' && /'([^']+)' column/.exec(err.message || '');
+                    if (!m || m[1] === fieldColumn(pkField)) throw err;
+                    skippedColumns.push(m[1]);
+                    payload = payload.map(r => {
+                        const { [m[1]]: _drop, ...rest } = r;
+                        return rest;
+                    });
+                }
+            }
         }
-        return res.json({ ok: true, dataset: req.params.dataset, saved: rows.length, deleted: deletedKeys.length });
+        return res.json({
+            ok: true,
+            dataset: req.params.dataset,
+            saved: rows.length,
+            deleted: deletedKeys.length,
+            skippedColumns,
+            ...(skippedColumns.length
+                ? { warning: `Colunas ainda não existem no banco (rode o supabase_schema.sql): ${skippedColumns.join(', ')}` }
+                : {}),
+        });
     } catch (err) {
         const missingTable = err.code === '42P01' || err.code === 'PGRST205';
         return res.status(missingTable ? 503 : 500).json({

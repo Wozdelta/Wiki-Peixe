@@ -13,6 +13,8 @@ import {
 import { LiquidSelect } from '../LiquidSelect';
 import { EditDataButton, ExportMdMenu } from '../components/DataActions';
 import { mdTable } from '../utils/exportMarkdown';
+import { MUTATIONS_DATA } from '../data/gameDocsData';
+import { fmtOneIn, fmtPct, mutationPerFish, rodRealChance } from '../data/wikiMath';
 
 export function CalculatorsPage() {
     const [strength, setStrength] = useState(500);
@@ -33,6 +35,8 @@ export function CalculatorsPage() {
         [compareKeys]
     );
     const bestMut = Math.max(...comparedRods.map(r => r.mutPct));
+    const golden = MUTATIONS_DATA.find(m => m.key === 'Golden');
+    const cosmic = MUTATIONS_DATA.find(m => m.key === 'Cosmic');
 
     return (
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-8 space-y-8">
@@ -65,7 +69,7 @@ export function CalculatorsPage() {
                                             { k: 'Barra de força (%)', v: power },
                                             { k: 'Isca', v: `${bait.label} (${bait.weight} kg)` },
                                             { k: 'Distância', v: `${dist.toFixed(1)} studs` },
-                                            { k: 'Velocidade de lançamento', v: `${speed.toFixed(1)} (${tier})` },
+                                            { k: 'Velocidade de lançamento', v: `${speed.toFixed(1)} (faixa: ${tier})` },
                                             { k: 'Sorte', v: `${luck.toFixed(3)}×` },
                                             { k: 'Profundidade', v: `${depth.toFixed(1)} studs` },
                                             { k: 'Afundamento', v: `${sinkSpeed.toFixed(2)} studs/s` },
@@ -84,7 +88,10 @@ export function CalculatorsPage() {
                                         { label: 'Vara', key: 'name' },
                                         { label: 'Raridade', key: 'rarity' },
                                         { label: 'Preço', key: 'priceDisplay' },
-                                        { label: 'Mutação (%)', key: 'mutPct' },
+                                        { label: 'Chance da vara', get: r => fmtPct(r.mutPct / 100) },
+                                        { label: 'Chance real', get: r => fmtPct(rodRealChance(r)) },
+                                        { label: 'Golden por peixe', get: r => fmtPct(mutationPerFish(golden, r)) },
+                                        { label: 'Cosmic por peixe', get: r => fmtPct(mutationPerFish(cosmic, r)) },
                                     ])}\n`,
                             },
                         ]}
@@ -140,11 +147,11 @@ export function CalculatorsPage() {
                         <div className="text-base font-bold text-amber-300 font-mono">{speed.toFixed(1)}/s</div>
                     </div>
                     <div className="bg-slate-950/60 border border-white/10 rounded-2xl p-3">
-                        <div className="text-[11px] text-slate-400">Tier</div>
+                        <div className="text-[11px] text-slate-400">Faixa de velocidade</div>
                         <div className="text-xs font-bold text-rose-300 font-mono mt-1">{tier}</div>
                     </div>
                     <div className="bg-slate-950/60 border border-white/10 rounded-2xl p-3">
-                        <div className="text-[11px] text-slate-400">Sorte (`luckAt`)</div>
+                        <div className="text-[11px] text-slate-400">Sorte</div>
                         <div className="text-base font-bold text-emerald-300 font-mono">{luck.toFixed(2)}×</div>
                     </div>
                     <div className="bg-slate-950/60 border border-white/10 rounded-2xl p-3">
@@ -180,13 +187,25 @@ export function CalculatorsPage() {
                                     <span className="text-emerald-300 font-mono">{rod.priceDisplay}</span>
                                 </div>
                                 <div className="flex justify-between">
-                                    <span className="text-slate-400">Mutação</span>
-                                    <span
-                                        className={`font-mono font-bold ${
-                                            rod.mutPct === bestMut ? 'text-amber-300' : 'text-sky-300'
-                                        }`}
-                                    >
-                                        {rod.mutPct}% {rod.mutPct === bestMut ? '★' : ''}
+                                    <span className="text-slate-400">Chance da vara</span>
+                                    <span className="font-mono text-sky-300">{fmtPct(rod.mutPct / 100)}</span>
+                                </div>
+                                <div className="flex justify-between">
+                                    <span className="text-slate-400">Chance real</span>
+                                    <span className={`font-mono font-bold ${rod.mutPct === bestMut ? 'text-amber-300' : 'text-white'}`}>
+                                        {fmtPct(rodRealChance(rod))} {rod.mutPct === bestMut ? '★' : ''}
+                                    </span>
+                                </div>
+                                <div className="flex justify-between gap-2">
+                                    <span className="text-slate-400">Golden</span>
+                                    <span className="font-mono text-amber-200 text-right">
+                                        {fmtPct(mutationPerFish(golden, rod))} <span className="text-slate-500">({fmtOneIn(mutationPerFish(golden, rod))})</span>
+                                    </span>
+                                </div>
+                                <div className="flex justify-between gap-2">
+                                    <span className="text-slate-400">Cosmic</span>
+                                    <span className="font-mono text-fuchsia-200 text-right">
+                                        {fmtPct(mutationPerFish(cosmic, rod))} <span className="text-slate-500">({fmtOneIn(mutationPerFish(cosmic, rod))})</span>
                                     </span>
                                 </div>
                             </div>

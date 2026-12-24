@@ -5,13 +5,40 @@ import { DUMBBELLS_DATA, getXpRequiredForLevel } from '../data/gameDocsData';
 import { DumbbellStudIcon } from '../components/RobloxAssetImg';
 import { EditDataButton, ExportMdMenu } from '../components/DataActions';
 import { datasetToMarkdown, mdTable } from '../utils/exportMarkdown';
+import { bigUnitName, compactBig, exactBig, fmtNum } from '../data/wikiMath';
+
+/** Valor abreviado; ao passar o mouse ou tocar mostra o exato e o nome da unidade. */
+function BigValue({ value, prefix = '$', className = '' }) {
+    const [open, setOpen] = useState(false);
+    const unit = bigUnitName(value);
+    const exact = `${prefix}${exactBig(value)}`;
+    return (
+        <button
+            type="button"
+            onClick={() => setOpen(o => !o)}
+            title={`${exact}${unit ? ` • ${unit}` : ''}`}
+            aria-label={`${compactBig(value, { prefix })}: valor exato ${exact}${unit ? `, ${unit}` : ''}`}
+            className={`text-left font-mono underline decoration-dotted decoration-white/25 underline-offset-2 cursor-help ${className}`}
+        >
+            {open ? (
+                <span className="block break-all text-[10.5px] leading-tight">
+                    {exact}
+                    {unit && <span className="block text-slate-400">{unit}</span>}
+                </span>
+            ) : (
+                compactBig(value, { prefix })
+            )}
+        </button>
+    );
+}
 
 const DUMBBELL_MD_COLUMNS = [
-    { label: 'Nível', key: 'id' },
+    { label: 'Halter #', key: 'id' },
     { label: 'Nome', key: 'name' },
     { label: 'XP / Rep', key: 'xpPerRepDisplay' },
-    { label: 'XP necessário', key: 'xpRequiredDisplay' },
-    { label: 'Força', key: 'strengthAtLevel' },
+    { label: 'Nível do jogador', key: 'id' },
+    { label: 'XP p/ o nível', key: 'xpRequiredDisplay' },
+    { label: 'Força no nível', key: 'strengthAtLevel' },
     { label: 'Preço', key: 'priceDisplay' },
     { label: 'Preço exato', key: 'priceExact' },
     { label: 'Reps p/ nível', key: 'repsNeeded' },
@@ -26,6 +53,7 @@ export function DumbbellsPage() {
     const [fromLevel, setFromLevel] = useState(1);
     const [toLevel, setToLevel] = useState(10);
     const [selectedDumbbellId, setSelectedDumbbellId] = useState(1);
+    const [logScale, setLogScale] = useState(true);
 
     const filtered = useMemo(() => {
         const q = search.trim().toLowerCase();
@@ -56,10 +84,10 @@ export function DumbbellsPage() {
 
     const chartData = useMemo(
         () =>
-            DUMBBELLS_DATA.slice(0, 30).map(d => ({
-                id: `Lv ${d.id}`,
-                xpPerRep: Number(d.xpPerRepBigInt),
-                xpReq: Number(getXpRequiredForLevel(d.id)),
+            DUMBBELLS_DATA.map(d => ({
+                id: `${d.id}`,
+                xpPerRep: Math.max(1, Number(d.xpPerRepBigInt)),
+                xpReq: Math.max(1, Number(getXpRequiredForLevel(d.id))),
             })),
         []
     );
@@ -200,13 +228,37 @@ export function DumbbellsPage() {
 
             {/* Gráfico de Curva de XP */}
             <section className="liquid-surface rounded-3xl p-5 space-y-3">
-                <h2 className="text-sm font-bold text-white">Curva de XP Necessário vs XP por Repetição (Níveis 1–30)</h2>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h2 className="text-sm font-bold text-white">
+                        XP necessário por nível vs XP por repetição de cada halter (1–{DUMBBELLS_DATA.length})
+                    </h2>
+                    <div className="inline-flex rounded-xl border border-white/10 overflow-hidden text-[11px] font-semibold" role="group" aria-label="Escala do gráfico">
+                        <button type="button" onClick={() => setLogScale(true)} aria-pressed={logScale} className={`px-3 py-1.5 cursor-pointer ${logScale ? 'bg-sky-500/25 text-sky-100' : 'text-slate-400'}`}>
+                            Logarítmica
+                        </button>
+                        <button type="button" onClick={() => setLogScale(false)} aria-pressed={!logScale} className={`px-3 py-1.5 cursor-pointer ${!logScale ? 'bg-sky-500/25 text-sky-100' : 'text-slate-400'}`}>
+                            Linear
+                        </button>
+                    </div>
+                </div>
                 <div className="h-56">
                     <ResponsiveContainer width="100%" height="100%">
                         <AreaChart data={chartData}>
                             <XAxis dataKey="id" stroke="#94a3b8" fontSize={10} />
-                            <YAxis stroke="#94a3b8" fontSize={10} />
-                            <Tooltip contentStyle={{ background: '#0b1326', border: '1px solid rgba(148,163,184,0.2)', borderRadius: 12, fontSize: 11 }} />
+                            <YAxis
+                                stroke="#94a3b8"
+                                fontSize={10}
+                                scale={logScale ? 'log' : 'linear'}
+                                domain={logScale ? [1, 'auto'] : [0, 'auto']}
+                                allowDataOverflow
+                                width={64}
+                                tickFormatter={v => (v >= 1e3 ? Number(v).toExponential(0).replace('e+', 'e') : v)}
+                            />
+                            <Tooltip
+                                formatter={v => Number(v).toLocaleString('pt-BR', { maximumSignificantDigits: 4 })}
+                                labelFormatter={l => `Halter / nível ${l}`}
+                                contentStyle={{ background: '#0b1326', border: '1px solid rgba(148,163,184,0.2)', borderRadius: 12, fontSize: 11 }}
+                            />
                             <Area type="monotone" dataKey="xpPerRep" name="XP/Rep" stroke="#38bdf8" fill="#38bdf833" />
                             <Area type="monotone" dataKey="xpReq" name="XP Nível" stroke="#f59e0b" fill="#f59e0b22" />
                         </AreaChart>
@@ -219,8 +271,13 @@ export function DumbbellsPage() {
                 <div className="p-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-2 text-sm font-bold text-white">
                         <Dumbbell className="w-4 h-4 text-amber-400" />
-                        <span>Tabela Completa ({filtered.length}/80)</span>
+                        <span>Tabela completa ({filtered.length}/{DUMBBELLS_DATA.length})</span>
                     </div>
+                    <p className="w-full text-[11px] text-slate-400 font-normal">
+                        Cada linha junta duas coisas que só compartilham o número: o <strong className="text-slate-200">halter #N</strong> (nome, XP por
+                        repetição e preço) e o <strong className="text-slate-200">nível N do jogador</strong> (XP para chegar nele e força). Toque ou passe o
+                        mouse no preço para ver o valor exato.
+                    </p>
                     <div className="relative w-full sm:w-64">
                         <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                         <input
@@ -236,13 +293,14 @@ export function DumbbellsPage() {
                     <table className="w-full text-left border-collapse text-xs">
                         <thead className="sticky top-0 bg-[#0b1326] border-b border-white/10 text-[11px] uppercase text-slate-400">
                             <tr>
-                                <th className="py-2.5 px-3">Level</th>
+                                <th className="py-2.5 px-3">Halter #</th>
                                 <th className="py-2.5 px-3">Nome</th>
                                 <th className="py-2.5 px-3">XP / Rep</th>
-                                <th className="py-2.5 px-3">XP Necessário</th>
-                                <th className="py-2.5 px-3">Força</th>
                                 <th className="py-2.5 px-3">Preço</th>
-                                <th className="py-2.5 px-3">Reps p/ Nível</th>
+                                <th className="py-2.5 px-3 border-l border-white/10">Nível do jogador</th>
+                                <th className="py-2.5 px-3">XP p/ o nível</th>
+                                <th className="py-2.5 px-3">Força no nível</th>
+                                <th className="py-2.5 px-3">Reps p/ nível</th>
                                 <th className="py-2.5 px-3 w-10" />
                             </tr>
                         </thead>
@@ -256,11 +314,16 @@ export function DumbbellsPage() {
                                             <span>{d.name}</span>
                                         </div>
                                     </td>
-                                    <td className="py-2 px-3 font-mono text-emerald-300">{d.xpPerRepDisplay}</td>
+                                    <td className="py-2 px-3 text-emerald-300">
+                                        <BigValue value={d.xpPerRep} prefix="" />
+                                    </td>
+                                    <td className="py-2 px-3 text-slate-200">
+                                        <BigValue value={d.priceExact} />
+                                    </td>
+                                    <td className="py-2 px-3 font-mono text-sky-200 border-l border-white/10">{d.id}</td>
                                     <td className="py-2 px-3 font-mono text-slate-300">{d.xpRequiredDisplay}</td>
-                                    <td className="py-2 px-3 font-mono text-amber-300">{d.strengthAtLevel}</td>
-                                    <td className="py-2 px-3 font-mono text-slate-200">{d.priceDisplay}</td>
-                                    <td className="py-2 px-3 font-mono text-slate-400">{d.repsNeeded}</td>
+                                    <td className="py-2 px-3 font-mono text-amber-300">{fmtNum(d.strengthAtLevel)}</td>
+                                    <td className="py-2 px-3 font-mono text-slate-400">{fmtNum(d.repsNeeded)}</td>
                                     <td className="py-1 px-2">
                                         <EditDataButton dataset="dumbbells" rowKey={d.id} compact label={`Editar ${d.name}`} className="!p-1.5" />
                                     </td>

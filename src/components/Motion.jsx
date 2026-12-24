@@ -209,10 +209,12 @@ export function SlidingPill({ containerRef, activeSelector = '[data-active="true
                 setStyle(s => ({ ...s, opacity: 0 }));
                 return;
             }
+            // posição relativa ao container (o botão pode estar dentro de outro elemento "relative")
+            const left = active.getBoundingClientRect().left - container.getBoundingClientRect().left + container.scrollLeft;
             setStyle({
                 opacity: 1,
                 width: active.offsetWidth,
-                transform: `translateX(${active.offsetLeft}px)`,
+                transform: `translateX(${left}px)`,
             });
         };
         measure();
@@ -265,7 +267,9 @@ export function Odometer({ value, className = '', format = v => Number(v).toLoca
     const digitCount = chars.filter(c => /\d/.test(c)).length;
     let digitIdx = 0;
     return (
-        <span ref={ref} className={`odometer ${className}`} aria-label={text}>
+        <span ref={ref} className={`odometer ${className}`}>
+            <span className="odo-copy">{text}</span>
+            <span className="odo-visual" aria-hidden="true">
             {chars.map((ch, i) => {
                 if (!/\d/.test(ch)) {
                     return (
@@ -292,6 +296,7 @@ export function Odometer({ value, className = '', format = v => Number(v).toLoca
                     </span>
                 );
             })}
+            </span>
         </span>
     );
 }
